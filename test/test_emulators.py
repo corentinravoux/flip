@@ -3,7 +3,7 @@ import types
 import numpy as np
 import pytest
 from flip.covariance import covariance, fitter
-from flip.covariance.emulators import generator
+from flip.covariance.emulators import generator, prepare
 from flip.data import load_data_test
 
 from flip import data_vector, utils
@@ -50,7 +50,7 @@ def _density_setup(n):
 
 
 def _matrix(covariance_object, key, term):
-    return generator.matrix_covariance_terms(covariance_object, key)[term]
+    return prepare.matrix_covariance_terms(covariance_object, key)[term]
 
 
 def _relative_error(emulated, exact):
@@ -104,7 +104,7 @@ def test_prepare_matrix_does_not_modify_covariances():
     matrix_covariance = exact_covariance(15.0)
     matrix_covariance.compute_matrix_covariance(verbose=False)
 
-    _, variance, non_diagonal = generator.prepare_covariance_matrices(
+    variance, non_diagonal = prepare.prepare_matrix(
         [flat_covariance, matrix_covariance], "vv"
     )
     assert flat_covariance.matrix_form is False
@@ -185,6 +185,68 @@ def test_matrix_emulator_fit():
     ).run()
     np.testing.assert_allclose(fit_emulator["fs8"], fit_exact["fs8"], rtol=1e-3)
     np.testing.assert_allclose(fit_emulator["sigv"], fit_exact["sigv"], rtol=1e-3)
+
+
+def test_scalar_features_and_training_shapes():
+    coordinates_velocity, _, power_spectrum_dict, _ = _velocity_setup(10)
+    parameter_values = prepare.as_parameter_array([10.0, 15.0, 20.0])
+    parameter_bounds = prepare.compute_parameter_bounds(parameter_values)
+    np.testing.assert_allclose(
+        prepare.scale_parameters(parameter_values, parameter_bounds).ravel(),
+        [-1.0, 0.0, 1.0],
+    )
+    input_variance, output_variance, input_non_diagonal, output_non_diagonal = (
+        prepare.prepare_scalar(
+            [power_spectrum_dict(s) for s in parameter_values[:, 0]],
+            parameter_values,
+            parameter_bounds,
+            "carreres23",
+            "vv",
+            r_max=200.0,
+            number_training_points=30,
+        )
+    )
+    assert input_variance.shape == (3, 1)
+    assert output_variance.shape == (1, 3)
+    assert input_non_diagonal.shape == (30, 1 + 7)
+    assert output_non_diagonal.shape == (1, 30)
+    # The variance grows when the damping sigu decreases.
+    assert output_variance[0, 0] > output_variance[0, 2]
+
+
+def test_skgpscalar_velocity():
+    coordinates_velocity, _, power_spectrum_dict, exact_covariance = _velocity_setup(40)
+    sigu_train = np.linspace(10.0, 20.0, 10)
+    covariance_emulator = covariance.CovMatrix.init_from_emulator(
+        "skgpscalar",
+        "velocity",
+        None,
+        sigu_train,
+        ["sigu"],
+        power_spectrum_list=[power_spectrum_dict(s) for s in sigu_train],
+        model_name="carreres23",
+        coordinates_velocity=coordinates_velocity,
+        number_training_points=400,
+        positive_semidefinite=True,
+    )
+    matrix = np.asarray(covariance_emulator.covariance_dict["vv"][0]({"sigu": 14.2}))
+    assert _relative_error(matrix, _matrix(exact_covariance(14.2), "vv", 0)) < 1e-2
+    np.testing.assert_allclose(matrix, matrix.T)
+    assert np.min(np.linalg.eigvalsh(matrix)) > -1e-6 * np.max(np.abs(matrix))
+
+
+def test_scalar_needs_power_spectra():
+    coordinates_velocity, _, _, _ = _velocity_setup(10)
+    with pytest.raises(ValueError):
+        covariance.CovMatrix.init_from_emulator(
+            "skgpscalar",
+            "velocity",
+            None,
+            [10.0, 20.0],
+            ["sigu"],
+            model_name="carreres23",
+            coordinates_velocity=coordinates_velocity,
+        )
 
 
 def test_emulator_rejects_jit():

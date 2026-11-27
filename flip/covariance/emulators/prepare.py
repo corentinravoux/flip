@@ -7,10 +7,15 @@ Each emulator type learns a different target:
 - ``scalar``: single covariance elements, as functions of the parameters and of
   the pair geometry ``(r, theta, phi)``. The elements are computed here with the
   flip model.
+- ``power_spectrum``: the coefficients of the input power spectra on a reduced
+  basis, as functions of the parameters. The flip covariance of each basis
+  spectrum is computed here, once.
 
 The backends (``gpmatrix``, ``skgpscalar``, ...) only see arrays: everything
 that needs a covariance object, the flip model or the catalogue is done here.
 """
+
+import importlib
 
 import numpy as np
 from scipy.stats import qmc
@@ -298,4 +303,158 @@ def prepare_scalar(
         np.array(output_variance).T,
         input_non_diagonal,
         output_non_diagonal,
+    )
+
+
+# Power spectrum emulators
+
+
+def term_spectrum_indices(model_name, covariance_type):
+    """Index of the input power spectrum used by each covariance term.
+
+    Same convention as :func:`flip.covariance.generator.compute_coeficient`.
+
+    Args:
+        model_name: flip analytical model name.
+        covariance_type: Block type ``("gg"|"vv"|"gv")``.
+
+    Returns:
+        List of integers, one per covariance term.
+    """
+    flip_terms = importlib.import_module(
+        f"flip.covariance.analytical.{model_name}.flip_terms"
+    )
+    term_index_list = flip_terms.dictionary_terms[covariance_type]
+    if flip_terms.multi_index_model:
+        return [int(index[0]) for index in term_index_list]
+    return list(range(len(term_index_list)))
+
+
+def prepare_power_spectrum(
+    power_spectrum_list,
+    model_name,
+    covariance_type,
+    coordinates_density=None,
+    coordinates_velocity=None,
+    additional_parameters_values=None,
+    basis_tolerance=1e-6,
+    number_basis=None,
+    los_definition="bisector",
+    size_batch=10_000,
+    number_worker=8,
+    hankel=True,
+    kmin=None,
+    **kwargs,
+):
+    """Reduced power spectrum basis, its flip covariances and the coefficients.
+
+    flip covariances are linear in the input power spectra. Each input
+    spectrum ``s`` of the training samples is decomposed on a reduced basis
+    by a singular value decomposition:
+    ``P_s(k; theta) = sum_n a_sn(theta) b_sn(k)``. The covariance of a term
+    ``t`` using the spectrum ``s`` is then
+    ``C_t(theta) = sum_n a_sn(theta) C_t[b_sn]``.
+
+    The ``C_t[b_sn]`` are computed here with flip, once. The emulator only
+    learns the coefficients ``a_sn(theta)``. The exactness of the
+    decomposition is set by ``basis_tolerance``; the accuracy of the emulator
+    is then set by the interpolation of the coefficients.
+
+    The basis covariances take ``n_basis`` times the memory of one covariance.
+
+    Args:
+        power_spectrum_list: List of flip power spectrum dictionaries, one per
+            parameter sample.
+        model_name: flip analytical model name.
+        covariance_type: Block type ``("gg"|"vv"|"gv")``.
+        coordinates_density: Density coordinates.
+        coordinates_velocity: Velocity coordinates.
+        additional_parameters_values: Fixed extra parameters of the model kernels.
+        basis_tolerance: Keep the basis components with a singular value above
+            ``basis_tolerance`` times the largest one.
+        number_basis: Number of basis components; overrides ``basis_tolerance``.
+        los_definition: Line-of-sight convention.
+        size_batch: Batch size of the flip covariance computation.
+        number_worker: Number of workers of the flip covariance computation.
+        hankel: Use the Hankel transform (flip default).
+        kmin: Low-k regularisation of flip.
+        **kwargs: Unused.
+
+    Returns:
+        Tuple ``(coefficients, basis_covariances, spectrum_indices)``:
+
+        - ``coefficients``: array ``(n_spectra, n_samples, n_basis)``;
+        - ``basis_covariances``: array ``(n_terms, n_basis, n_flat)`` of flat
+          covariances ``C_t[b_sn]``;
+        - ``spectrum_indices``: index of the spectrum used by each term.
+    """
+    # spectra[i][s] = [k, P] of the spectrum s of the sample i.
+    spectra = [
+        power_spectrum_dict[covariance_type]
+        for power_spectrum_dict in power_spectrum_list
+    ]
+    wavenumber = np.asarray(spectra[0][0][0])
+    number_spectra = len(spectra[0])
+    for spectra_sample in spectra:
+        for k, _ in spectra_sample:
+            if not np.allclose(k, wavenumber):
+                raise ValueError(
+                    "All the power spectra of a block must share the same k grid."
+                )
+
+    # One SVD per spectrum: spectra of very different amplitudes keep their
+    # own relative accuracy. The rows of basis_s are the basis functions.
+    bases, singular_values = [], []
+    for s in range(number_spectra):
+        stacked = np.array(
+            [np.asarray(spectra_sample[s][1]) for spectra_sample in spectra]
+        )
+        _, singular_values_s, basis_s = np.linalg.svd(stacked, full_matrices=False)
+        bases.append(basis_s)
+        singular_values.append(singular_values_s)
+
+    if number_basis is None:
+        number_basis = max(
+            int(np.sum(singular_values_s > basis_tolerance * singular_values_s[0]))
+            for singular_values_s in singular_values
+        )
+    number_basis = min(number_basis, len(bases[0]))
+    bases = np.array([basis_s[:number_basis] for basis_s in bases])
+
+    # The basis is orthonormal: coefficients are projections.
+    coefficients = np.array(
+        [
+            [
+                np.asarray(spectra_sample[s][1]) @ bases[s].T
+                for spectra_sample in spectra
+            ]
+            for s in range(number_spectra)
+        ]
+    )
+
+    # One flip call per component n, with every spectrum s replaced by its
+    # n-th basis function, gives C_t[b_sn] for all the terms t at once.
+    basis_covariances = np.array(
+        [
+            flip_generator.compute_cov(
+                model_name,
+                covariance_type,
+                [[wavenumber, bases[s][n]] for s in range(number_spectra)],
+                coordinates_density=coordinates_density,
+                coordinates_velocity=coordinates_velocity,
+                additional_parameters_values=additional_parameters_values,
+                size_batch=size_batch,
+                number_worker=number_worker,
+                hankel=hankel,
+                los_definition=los_definition,
+                kmin=kmin,
+            )
+            for n in range(number_basis)
+        ]
+    ).swapaxes(0, 1)
+
+    return (
+        coefficients,
+        basis_covariances,
+        term_spectrum_indices(model_name, covariance_type),
     )

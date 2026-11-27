@@ -83,6 +83,10 @@ through `CovMatrix.init_from_emulator`. Each backend belongs to one emulator typ
   geometry $(r, \theta, \phi)$, trained on elements computed with the flip model for a list of input
   power spectra. Backend: `skgpscalar` (`scikit-learn`). The training cost limits it to a few
   thousand training points; each evaluation predicts all the pairs of the catalogue.
+- **power spectrum**: flip covariances are linear in the input power spectra. The training spectra
+  are decomposed on a reduced basis (one SVD per input spectrum), one flip covariance is computed per
+  basis spectrum, and the basis coefficients are emulated. Backend: `skgppowerspectrum`
+  (`scikit-learn`). The basis covariances take `n_basis` times the memory of one covariance.
 
 [`flip.covariance.emulators.prepare`][] builds the training data of each type, and
 [`flip.covariance.emulators.generator`][] trains the backend and returns the evaluation functions.
@@ -93,7 +97,7 @@ covariance_emulator = CovMatrix.init_from_emulator(
     "skgpmatrix", "velocity", covariance_list, sigu_values, ["sigu"]
 )
 
-# scalar emulator: list of power spectra and the flip model
+# scalar or power spectrum emulator: list of power spectra and the flip model
 covariance_emulator = CovMatrix.init_from_emulator(
     "skgpscalar",
     "velocity",

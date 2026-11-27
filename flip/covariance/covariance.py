@@ -516,10 +516,12 @@ class CovMatrix:
         """Initialize covariance from an emulator.
 
         Matrix emulators (`gpmatrix`, `skgpmatrix`, `nnmatrix`) are trained on
-        the precomputed covariances of `covariance_list`. Scalar emulators
-        (`skgpscalar`) are trained on covariance elements of the flip model
-        `model_name`, computed for each power spectrum of `power_spectrum_list`;
-        `covariance_list` is then None.
+        the precomputed covariances of `covariance_list`. The other emulators
+        use the flip model `model_name` and the power spectra of
+        `power_spectrum_list`, and `covariance_list` is None: scalar emulators
+        (`skgpscalar`) are trained on covariance elements, power spectrum
+        emulators (`skgppowerspectrum`) on the coefficients of the spectra on
+        a reduced basis.
 
         Args:
             emulator_model_name (str): Emulator model name.
@@ -531,16 +533,16 @@ class CovMatrix:
             parameter_names (list[str]): Names aligned with emulator parameters.
             covariance_prefactor_dict (dict, optional): Covariance prefactors.
             power_spectrum_list (list[dict], optional): Power spectrum
-                dictionaries, one per parameter sample (scalar emulators).
-            model_name (str, optional): flip analytical model (scalar emulators).
+                dictionaries, one per parameter sample (flip-model emulators).
+            model_name (str, optional): flip analytical model (flip-model emulators).
             coordinates_density (array-like, optional): Density coordinates
-                (scalar emulators).
+                (flip-model emulators).
             coordinates_velocity (array-like, optional): Velocity coordinates
-                (scalar emulators).
+                (flip-model emulators).
             additional_parameters_values (tuple, optional): Fixed extra
-                parameters of the model kernels (scalar emulators).
-            los_definition (str): LOS choice (scalar emulators).
-            variant (str, optional): Model variant (scalar emulators).
+                parameters of the model kernels (flip-model emulators).
+            los_definition (str): LOS choice (flip-model emulators).
+            variant (str, optional): Model variant (flip-model emulators).
             **kwargs: Extra emulator options.
 
         Returns:

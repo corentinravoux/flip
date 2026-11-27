@@ -14,6 +14,7 @@ _avail_emulator_models = [
     "nnmatrix",
     "skgpmatrix",
     "skgpscalar",
+    "skgppowerspectrum",
 ]
 
 
@@ -58,7 +59,9 @@ def compute_cov(
 
     - ``matrix``: the precomputed covariances of ``covariance_list``;
     - ``scalar``: covariance elements computed with the flip model
-      ``model_name`` for each power spectrum of ``power_spectrum_list``.
+      ``model_name`` for each power spectrum of ``power_spectrum_list``;
+    - ``power_spectrum``: a reduced basis of ``power_spectrum_list`` and the
+      flip covariances of the basis spectra.
 
     Args:
         emulator_model_name: Backend name, one of ``_avail_emulator_models``.
@@ -71,13 +74,13 @@ def compute_cov(
         test_emulator: If True, compares the emulator to the training
             covariances and logs the errors (matrix emulators only).
         power_spectrum_list: flip power spectrum dictionaries, one per
-            parameter sample (scalar emulators).
-        model_name: flip analytical model (scalar emulators).
-        coordinates_density: Density coordinates (scalar emulators).
-        coordinates_velocity: Velocity coordinates (scalar emulators).
+            parameter sample (scalar and power spectrum emulators).
+        model_name: flip analytical model (scalar and power spectrum emulators).
+        coordinates_density: Density coordinates (flip-model emulators).
+        coordinates_velocity: Velocity coordinates (flip-model emulators).
         additional_parameters_values: Fixed extra parameters of the model
-            kernels, not emulated (scalar emulators).
-        los_definition: Line-of-sight convention (scalar emulators).
+            kernels, not emulated (flip-model emulators).
+        los_definition: Line-of-sight convention (flip-model emulators).
         **kwargs: Options of the preparation, of the backend ``train`` and of
             the evaluation functions.
 
@@ -120,6 +123,21 @@ def compute_cov(
 
     if emulator_type == "scalar":
         return compute_cov_scalar(
+            emulator_module,
+            power_spectrum_list,
+            parameter_values,
+            emulator_parameter_names,
+            covariance_type,
+            model_name,
+            coordinates_density=coordinates_density,
+            coordinates_velocity=coordinates_velocity,
+            additional_parameters_values=additional_parameters_values,
+            los_definition=los_definition,
+            **kwargs,
+        )
+
+    if emulator_type == "power_spectrum":
+        return compute_cov_power_spectrum(
             emulator_module,
             power_spectrum_list,
             parameter_values,
@@ -280,6 +298,70 @@ def compute_cov_scalar(
         r_max,
         pair_geometry,
         positive_semidefinite=positive_semidefinite,
+    )
+
+
+def compute_cov_power_spectrum(
+    emulator_module,
+    power_spectrum_list,
+    parameter_values,
+    emulator_parameter_names,
+    covariance_type,
+    model_name,
+    coordinates_density=None,
+    coordinates_velocity=None,
+    additional_parameters_values=None,
+    los_definition="bisector",
+    **kwargs,
+):
+    """Train a power spectrum emulator: reduced basis plus coefficient emulator.
+
+    Args:
+        emulator_module: Power spectrum backend module.
+        power_spectrum_list: flip power spectrum dictionaries, one per parameter sample.
+        parameter_values: Array ``(n_samples, n_params)`` training inputs.
+        emulator_parameter_names: Names of parameters to pass at evaluation time.
+        covariance_type: Block type ``("gg"|"vv"|"gv")``.
+        model_name: flip analytical model.
+        coordinates_density: Density coordinates.
+        coordinates_velocity: Velocity coordinates.
+        additional_parameters_values: Fixed extra parameters of the model kernels.
+        los_definition: Line-of-sight convention.
+        **kwargs: Options of :func:`prepare.prepare_power_spectrum` and of the backend ``train``.
+
+    Returns:
+        List of evaluation callables, one per covariance term.
+    """
+    coefficients, basis_covariances, spectrum_indices = prepare.prepare_power_spectrum(
+        power_spectrum_list,
+        model_name,
+        covariance_type,
+        coordinates_density=coordinates_density,
+        coordinates_velocity=coordinates_velocity,
+        additional_parameters_values=additional_parameters_values,
+        los_definition=los_definition,
+        **kwargs,
+    )
+    log.add(
+        f"Power spectrum emulator for {covariance_type}: "
+        f"{coefficients.shape[2]} basis components per spectrum."
+    )
+
+    parameter_bounds = prepare.compute_parameter_bounds(parameter_values)
+    models = emulator_module.train(
+        prepare.scale_parameters(parameter_values, parameter_bounds),
+        coefficients,
+        **kwargs,
+    )
+
+    return return_evaluation_functions_power_spectrum(
+        models,
+        emulator_module,
+        emulator_parameter_names,
+        covariance_type,
+        parameter_bounds,
+        basis_covariances,
+        spectrum_indices,
     )
 
 
@@ -533,6 +615,89 @@ def return_evaluation_functions_scalar(
     return [make_function(j) for j in range(len(models_non_diagonal))]
 
 
+def return_evaluation_functions_power_spectrum(
+    models,
+    emulator_module,
+    emulator_parameter_names,
+    covariance_type,
+    parameter_bounds,
+    basis_covariances,
+    spectrum_indices,
+):
+    """Wrap power spectrum backend models into per-term evaluation functions.
+
+    The flat covariance of the term ``t`` is ``sum_n a_sn(theta) C_t[b_sn]``,
+    with ``s`` the spectrum of the term and ``a_sn`` the emulated coefficients.
+
+    Args:
+        models: Tuple ``(models, evaluation_dictionaries)`` returned by the
+            backend ``train``, indexed by spectrum then basis component.
+        emulator_module: Module providing ``evaluate(model, x, dict)``.
+        emulator_parameter_names: Names used to extract parameter order from dict.
+        covariance_type: Block type ``("gg"|"vv"|"gv")``.
+        parameter_bounds: Array ``(n_params, 2)`` of training bounds.
+        basis_covariances: Array ``(n_terms, n_basis, n_flat)`` of flat covariances.
+        spectrum_indices: Index of the spectrum used by each term.
+
+    Returns:
+        List of evaluation callables, one per covariance term.
+    """
+    coefficient_models, evaluation_dictionaries = models
+
+    def predict_coefficients(s, parameter_values):
+        scaled_parameters = prepare.scale_parameters(parameter_values, parameter_bounds)
+        return np.array(
+            [
+                np.ravel(
+                    emulator_module.evaluate(model, scaled_parameters, dictionary)[0]
+                )[0]
+                for model, dictionary in zip(
+                    coefficient_models[s], evaluation_dictionaries[s]
+                )
+            ]
+        )
+
+    def flat_covariance(t, parameter_values_dict, check_bounds):
+        parameter_values = parameter_vector(
+            parameter_values_dict, emulator_parameter_names
+        )
+        check_bounds(parameter_values)
+        coefficients = predict_coefficients(spectrum_indices[t], parameter_values)
+        return coefficients @ basis_covariances[t]
+
+    def make_square_function(t):
+        check_bounds = make_bounds_check(parameter_bounds)
+
+        def evaluation_function(parameter_values_dict):
+            return cov_utils.return_matrix_covariance(
+                flat_covariance(t, parameter_values_dict, check_bounds)
+            )
+
+        return evaluation_function
+
+    def make_cross_function(t):
+        check_bounds = make_bounds_check(parameter_bounds)
+
+        def evaluation_function(
+            parameter_values_dict,
+            number_densities,
+            number_velocities,
+        ):
+            return cov_utils.return_matrix_covariance_cross(
+                flat_covariance(t, parameter_values_dict, check_bounds),
+                number_densities,
+                number_velocities,
+            )
+
+        return evaluation_function
+
+    if prepare.is_square_covariance(covariance_type):
+        make_function = make_square_function
+    else:
+        make_function = make_cross_function
+    return [make_function(t) for t in range(len(basis_covariances))]
+
+
 def test_training(
     evaluation_functions,
     covariance_list,
@@ -558,7 +723,9 @@ def test_training(
     errors = []
     for i, covariance_object in enumerate(covariance_list):
         errors.append([])
-        exact_terms = prepare.matrix_covariance_terms(covariance_object, covariance_type)
+        exact_terms = prepare.matrix_covariance_terms(
+            covariance_object, covariance_type
+        )
         for j, covariance in enumerate(exact_terms):
             if square_covariance:
                 evaluation = evaluation_functions[j](parameter_values_dict[i])

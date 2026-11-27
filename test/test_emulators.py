@@ -249,6 +249,89 @@ def test_scalar_needs_power_spectra():
         )
 
 
+def test_power_spectrum_basis_is_exact():
+    coordinates_velocity, _, power_spectrum_dict, exact_covariance = _velocity_setup(20)
+    sigu_train = [10.0, 15.0, 20.0]
+    coefficients, basis_covariances, spectrum_indices = prepare.prepare_power_spectrum(
+        [power_spectrum_dict(s) for s in sigu_train],
+        "carreres23",
+        "vv",
+        coordinates_velocity=coordinates_velocity,
+        number_worker=1,
+    )
+    assert spectrum_indices == [0]
+    # With all the components, the training covariances are recovered.
+    flat_covariance = coefficients[0, 1] @ basis_covariances[0]
+    exact = prepare.flat_covariance_terms(exact_covariance(15.0), "vv")[0]
+    np.testing.assert_allclose(flat_covariance, exact, rtol=1e-8, atol=0)
+
+
+def test_skgppowerspectrum_velocity():
+    coordinates_velocity, _, power_spectrum_dict, exact_covariance = _velocity_setup(50)
+    sigu_train = np.linspace(8.0, 22.0, 30)
+    covariance_emulator = covariance.CovMatrix.init_from_emulator(
+        "skgppowerspectrum",
+        "velocity",
+        None,
+        sigu_train,
+        ["sigu"],
+        power_spectrum_list=[power_spectrum_dict(s) for s in sigu_train],
+        model_name="carreres23",
+        coordinates_velocity=coordinates_velocity,
+        number_worker=1,
+    )
+    for sigu in [11.3, 17.9]:
+        error = _relative_error(
+            covariance_emulator.covariance_dict["vv"][0]({"sigu": sigu}),
+            _matrix(exact_covariance(sigu), "vv", 0),
+        )
+        assert error < 1e-4
+
+
+def test_skgppowerspectrum_full():
+    n = 20
+    coordinates_density, _ = load_data_test.load_density_data(subsample=n)
+    coordinates_velocity, _ = load_data_test.load_velocity_data(subsample=n)
+
+    def exact_covariance(sigu):
+        return covariance.CovMatrix.init_from_flip(
+            "adamsblake20",
+            "full",
+            load_data_test.load_power_spectrum_dict(sigmau_fiducial=sigu),
+            coordinates_density=coordinates_density,
+            coordinates_velocity=coordinates_velocity,
+            additional_parameters_values=(3.0,),
+            size_batch=100_000,
+            number_worker=1,
+        )
+
+    sigu_train = np.linspace(8.0, 22.0, 20)
+    covariance_emulator = covariance.CovMatrix.init_from_emulator(
+        "skgppowerspectrum",
+        "full",
+        None,
+        sigu_train,
+        ["sigu"],
+        power_spectrum_list=[
+            load_data_test.load_power_spectrum_dict(sigmau_fiducial=s)
+            for s in sigu_train
+        ],
+        model_name="adamsblake20",
+        coordinates_density=coordinates_density,
+        coordinates_velocity=coordinates_velocity,
+        additional_parameters_values=(3.0,),
+        number_worker=1,
+    )
+    exact = exact_covariance(13.3)
+    for key in ["gg", "vv", "gv"]:
+        for j, function in enumerate(covariance_emulator.covariance_dict[key]):
+            if key == "gv":
+                emulated = function({"sigu": 13.3}, n, n)
+            else:
+                emulated = function({"sigu": 13.3})
+            assert _relative_error(emulated, _matrix(exact, key, j)) < 1e-4
+
+
 def test_emulator_rejects_jit():
     _, velocity_data, _, exact_covariance = _velocity_setup(20)
     sigu_train = np.linspace(10.0, 20.0, 5)

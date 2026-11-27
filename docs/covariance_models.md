@@ -77,4 +77,13 @@ For expensive models, the covariance can be replaced by a fast surrogate trained
 FLIP ships Gaussian-process (`flip.covariance.emulators.gpmatrix`, requiring `GPy`, and
 `flip.covariance.emulators.skgpmatrix`, requiring `scikit-learn`) and neural-network
 (`flip.covariance.emulators.nnmatrix`, requiring `torch`) backends, driven through
-`CovMatrix.init_from_emulator`.
+`CovMatrix.init_from_emulator`, trained on a list of precomputed covariances:
+
+```python
+covariance_emulator = CovMatrix.init_from_emulator(
+    "skgpmatrix", "velocity", covariance_list, sigu_values, ["sigu"]
+)
+```
+
+Emulator covariances are evaluated with NumPy, so `use_jit` and `use_gradient` are not available with
+them.

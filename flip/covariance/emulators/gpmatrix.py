@@ -59,6 +59,8 @@ def train(
     Raises:
         ImportError: If GPy is not installed when training is requested.
     """
+    if not gpy_installed:
+        raise ImportError("Install GPy to use the gpmatrix emulator")
 
     if square_covariance:
         if kernel_variance is None:
@@ -76,13 +78,16 @@ def train(
         None for j in range(len(output_non_diagonal))
     ]
 
+    # Each GP gets its own copy of the kernel: GPy links a kernel object to the
+    # model it is given, and optimizing a later model would change the
+    # hyperparameters of the earlier ones.
     for j in range(len(output_non_diagonal)):
 
         if square_covariance:
             model_variance = GPy.models.GPRegression(
                 parameter_values,
                 output_variance[j][:, np.newaxis],
-                kernel_variance,
+                kernel_variance.copy(),
             )
             model_variance.optimize(messages=verbose)
             if num_restarts_variance is not None:
@@ -91,7 +96,7 @@ def train(
             gp_models_variance.append(model_variance)
 
         model_non_diagonal = GPy.models.GPRegression(
-            parameter_values, output_non_diagonal[j], kernel_non_diagonal
+            parameter_values, output_non_diagonal[j], kernel_non_diagonal.copy()
         )
         model_non_diagonal.optimize(messages=verbose)
         if num_restarts_non_diagonal is not None:
@@ -120,7 +125,6 @@ def evaluate(
         evaluation_dictionary: Placeholder for API consistency (unused for GPy).
 
     Returns:
-        Tuple ``(mean, std)`` as returned by ``GPy.models.GPRegression.predict``.
+        Tuple ``(mean, variance)`` as returned by ``GPy.models.GPRegression.predict``.
     """
-    output = model.predict(evaluation_value)
-    return output
+    return model.predict(evaluation_value)

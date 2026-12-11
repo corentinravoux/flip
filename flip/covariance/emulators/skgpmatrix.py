@@ -2,7 +2,7 @@ import numpy as np
 
 try:
     from sklearn.gaussian_process import GaussianProcessRegressor
-    from sklearn.gaussian_process.kernels import RBF, ConstantKernel
+    from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
 
     sklearngp_installed = True
 
@@ -12,11 +12,13 @@ except ImportError:
 
 _emulator_type = "matrix"
 
+# The targets are normalized (normalize_y=True), so the kernel amplitude starts
+# at 1. The small white noise keeps the GP matrix positive definite.
 if sklearngp_installed:
-    default_kernel_variance = RBF(length_scale=1.0) + ConstantKernel(constant_value=1.0)
-    default_kernel_non_diagonal = RBF(length_scale=1.0) + ConstantKernel(
-        constant_value=1.0
-    )
+    default_kernel_variance = ConstantKernel(1.0) * RBF(
+        length_scale=1.0, length_scale_bounds=(1e-2, 1e3)
+    ) + WhiteKernel(noise_level=1e-10, noise_level_bounds=(1e-14, 1e-4))
+    default_kernel_non_diagonal = default_kernel_variance
 else:
     default_kernel_variance = None
     default_kernel_non_diagonal = None
@@ -29,8 +31,10 @@ def train(
     parameter_values,
     kernel_variance=None,
     kernel_non_diagonal=None,
-    num_restarts_variance=0,
-    num_restarts_non_diagonal=0,
+    num_restarts_variance=2,
+    num_restarts_non_diagonal=2,
+    normalize_y=True,
+    random_state=0,
     **kwargs,
 ):
     """Train scikit-learn GP emulators for covariance matrices.
@@ -40,15 +44,20 @@ def train(
         output_variance: Array ``(n_terms, n_samples)`` of diagonal entries; ignored if not square.
         output_non_diagonal: Array ``(n_terms, n_samples, n_nd)`` of flattened non-diagonals.
         parameter_values: Array ``(n_samples, n_params)`` emulator inputs.
-        kernel_variance: Kernel for variance GP; defaults to ``RBF + Constant``.
-        kernel_non_diagonal: Kernel for non-diagonal GP; defaults to ``RBF + Constant``.
+        kernel_variance: Kernel for variance GP; defaults to ``Constant * RBF + White``.
+        kernel_non_diagonal: Kernel for non-diagonal GP; defaults to ``Constant * RBF + White``.
         num_restarts_variance: Optimizer restarts for variance GP.
         num_restarts_non_diagonal: Optimizer restarts for non-diagonal GP.
+        normalize_y: Normalize the targets before fitting. Covariance elements
+            are far from unit scale: without it the default kernel fails.
+        random_state: Seed of the optimizer restarts.
         **kwargs: Extra keyword arguments (unused).
 
     Returns:
         Tuple of models and evaluation dictionaries analogous to other emulator backends.
     """
+    if not sklearngp_installed:
+        raise ImportError("Install scikit-learn to use the skgpmatrix emulator")
 
     if square_covariance:
         if kernel_variance is None:
@@ -73,21 +82,19 @@ def train(
             model_variance = GaussianProcessRegressor(
                 kernel=kernel_variance,
                 n_restarts_optimizer=num_restarts_variance,
+                normalize_y=normalize_y,
+                random_state=random_state,
             )
-            model_variance.fit(
-                parameter_values,
-                output_variance[j][:, np.newaxis],
-            )
+            model_variance.fit(parameter_values, output_variance[j])
             gp_models_variance.append(model_variance)
 
         model_non_diagonal = GaussianProcessRegressor(
             kernel=kernel_non_diagonal,
             n_restarts_optimizer=num_restarts_non_diagonal,
+            normalize_y=normalize_y,
+            random_state=random_state,
         )
-        model_non_diagonal.fit(
-            parameter_values,
-            output_non_diagonal[j],
-        )
+        model_non_diagonal.fit(parameter_values, output_non_diagonal[j])
         gp_models_non_diagonal.append(model_non_diagonal)
 
     return (
@@ -113,5 +120,4 @@ def evaluate(
     Returns:
         Tuple ``(mean, std)`` from ``GaussianProcessRegressor.predict``.
     """
-    output = model.predict(evaluation_value, return_std=True)
-    return output
+    return model.predict(evaluation_value, return_std=True)

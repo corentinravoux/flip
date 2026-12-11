@@ -429,25 +429,19 @@ class BaseLikelihood(abc.ABC):
         Converts flat covariances to matrix form if required and initializes the
         cached `compute_covariance_sum` (and JIT variant) functions.
         """
-        if isinstance(self.covariance, list):
-            for i in range(len(self.covariance)):
-                if self.covariance[i].matrix_form is False:
-                    self.covariance[i].compute_matrix_covariance()
-                if (self.covariance[i].compute_covariance_sum is None) or (
-                    self.covariance[i].compute_covariance_sum_jit is None
-                ):
-                    self.covariance[i].init_compute_covariance_sum()
-        else:
+        covariances = (
+            self.covariance if isinstance(self.covariance, list) else [self.covariance]
+        )
+        for covariance in covariances:
+            # Emulator blocks are functions of the parameters: they have no
+            # matrix form to compute.
+            if covariance.matrix_form is False and covariance.emulator_flag is False:
+                covariance.compute_matrix_covariance()
             if (
-                self.covariance.matrix_form is False
-                and self.covariance.emulator_flag is False
+                covariance.compute_covariance_sum is None
+                or covariance.compute_covariance_sum_jit is None
             ):
-                self.covariance.compute_matrix_covariance()
-            if (
-                self.covariance.compute_covariance_sum is None
-                or self.covariance.compute_covariance_sum_jit is None
-            ):
-                self.covariance.init_compute_covariance_sum()
+                covariance.init_compute_covariance_sum()
 
     def verify_properties(self):
         """Validate likelihood properties such as inversion method.
@@ -462,6 +456,22 @@ class BaseLikelihood(abc.ABC):
             raise ValueError(
                 f"""The inversion method {self.likelihood_properties['inversion_method']} is not available. """
                 f"""Please choose between {_available_inversion_methods}"""
+            )
+
+        covariances = (
+            self.covariance if isinstance(self.covariance, list) else [self.covariance]
+        )
+        uses_emulator = any(
+            getattr(covariance, "emulator_flag", False) for covariance in covariances
+        )
+        if uses_emulator and (
+            self.likelihood_properties["use_jit"]
+            or self.likelihood_properties["use_gradient"]
+        ):
+            raise ValueError(
+                "use_jit and use_gradient are not available with emulator "
+                "covariances: the emulators are evaluated with NumPy, "
+                "scikit-learn, GPy or torch, not JAX."
             )
 
 

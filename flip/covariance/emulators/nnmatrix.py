@@ -135,6 +135,8 @@ def train(
         Tuple of lists/dicts: ``(nn_models_variance, nn_models_non_diagonal,
         nn_evaluation_dictionary_variance, nn_evaluation_dictionary_non_diagonal)``.
     """
+    if not torch_install:
+        raise ImportError("Install torch to use the nnmatrix emulator")
 
     parameter_values_mean, parameter_values_std = (
         parameter_values.mean(axis=0),
@@ -259,9 +261,10 @@ def evaluate(
         evaluation_value - evaluation_dictionary["input_mean"]
     ) / evaluation_dictionary["input_std"]
 
-    normalized_output = model(
-        torch.tensor(normalized_evaluation_value, dtype=torch.float32)
-    )
+    with torch.no_grad():
+        normalized_output = model(
+            torch.tensor(normalized_evaluation_value, dtype=torch.float32)
+        )
     numpy_normalized_output = normalized_output.detach().cpu().numpy()
     output = (
         numpy_normalized_output * evaluation_dictionary["output_std"]

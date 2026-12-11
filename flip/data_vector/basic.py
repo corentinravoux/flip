@@ -13,7 +13,8 @@ except ImportError:
 
 from flip._config import __use_jax__
 from flip.data_vector import mesh, mesh_utils
-from flip.utils import create_log
+from flip import utils
+from flip.utils import check_coordinates_units, create_log
 
 from . import vector_utils
 
@@ -28,6 +29,7 @@ if __use_jax__:
 
     except ImportError:
         import numpy as jnp
+        from numpy import random
         from scipy.interpolate import RegularGridInterpolator
 
         jax_installed = False
@@ -135,6 +137,19 @@ class DataVector(abc.ABC):
         self.check_covariance_observation()
         self._data = copy.copy(data)
         self._kwargs = kwargs
+
+        check_coordinates_units(
+            **{
+                name: data[key] if key in data else None
+                for name, key in [
+                    ("ra", "ra"),
+                    ("dec", "dec"),
+                    ("rcom", "rcom_zobs"),
+                    ("zobs", "zobs"),
+                ]
+            },
+            name=f"{type(self).__name__} data",
+        )
 
         for k in self._data:
             self._data[k] = jnp.array(self._data[k])
@@ -281,9 +296,12 @@ class DirectVel(DataVector):
         return cond_keys
 
     def give_data_and_variance(self, *args):
+        velocity = vector_utils.subtract_zero_point_velocity(
+            self._data["velocity"], *args[:1]
+        )
         if self._covariance_observation is not None:
-            return self._data["velocity"], self._covariance_observation
-        return self._data["velocity"], self._data["velocity_error"] ** 2
+            return velocity, self._covariance_observation
+        return velocity, self._data["velocity_error"] ** 2
 
     def __init__(self, data, covariance_observation=None):
         super().__init__(data, covariance_observation=covariance_observation)
@@ -433,7 +451,7 @@ class DensMesh(Dens):
         self.full_cube = self.cube_axis is not None
 
     def coarse_grain_density(self, grid, resampler="ngp"):
-        """Average this density over the cells of a coarser ``grid``.
+        """Average every field of this mesh over the cells of a coarser ``grid``.
 
         Use it to go from a fine to a coarser grid (``interpolate_density`` goes
         the other way). Both grids in 1D layout. This grid can be anything; the
@@ -441,25 +459,46 @@ class DensMesh(Dens):
         a full cube. ``grid`` can be cut or reordered but its nodes must lie on
         one regular lattice.
 
+        Every key of ``self.data`` is averaged with the same window, except the
+        node coordinates: ``x``, ``y``, ``z`` are taken from ``grid`` so that the
+        result lies on its lattice, and ``ra``, ``dec``, ``rcom_zobs`` (if
+        present) are recomputed from them, since averaging angles is wrong
+        (``ra`` wraps at 2π). Fine NaN values are ignored per key.
+        The observation covariance is not carried over.
+
         Args:
             grid (DensMesh): Target grid, with cells larger than this one.
             resampler (str): ``ngp`` (mean over each cell), ``cic``, ``tsc`` or ``pcs``.
 
         Returns:
-            array: Coarse-grained density at the nodes of ``grid``, NaN where no
-            fine node contributes.
+            DensMesh: New mesh of the same class on the nodes of ``grid``, each
+            field NaN where no fine node contributes.
         """
         x0, h, n, index = mesh_utils.lattice_index(
             grid.data["x"], grid.data["y"], grid.data["z"]
         )
-        x, y, z, density = (self.data[key] for key in ("x", "y", "z", "density"))
-        if not self.full_cube:
-            cube = mesh_utils.coarse_grain_points(
-                x, y, z, density, x0, h, n, resampler
-            )
-        else:
-            cube = mesh_utils.coarse_grain(density, self.cube_axis, x0, h, n, resampler)
-        return cube[index]
+        x, y, z = (self.data[key] for key in ("x", "y", "z"))
+        coordinates = ("x", "y", "z", "ra", "dec", "rcom_zobs")
+        coarse = {key: grid.data[key] for key in ("x", "y", "z")}
+        ra, dec, rcom = utils.cartesian_to_spherical(
+            coarse["x"], coarse["y"], coarse["z"]
+        )
+        for key, value in zip(coordinates[3:], (ra, dec, rcom)):
+            if key in self.data:
+                coarse[key] = value
+        for key, value in self.data.items():
+            if key in coordinates:
+                continue
+            if not self.full_cube:
+                cube = mesh_utils.coarse_grain_points(
+                    x, y, z, value, x0, h, n, resampler
+                )
+            else:
+                cube = mesh_utils.coarse_grain(
+                    value, self.cube_axis, x0, h, n, resampler
+                )
+            coarse[key] = cube[index]
+        return type(self)(coarse)
 
 
 class DirectVelMesh(DirectVel, DensMesh):
@@ -476,9 +515,12 @@ class DirectVelMesh(DirectVel, DensMesh):
             tuple: (velocity, velocity_error^2).
         """
 
+        velocity = vector_utils.subtract_zero_point_velocity(
+            self._data["velocity"], *args[:1]
+        )
         if self._covariance_observation is not None:
-            return self._data["velocity"], self._covariance_observation
-        return self._data["velocity"], self._data["velocity_error"] ** 2
+            return velocity, self._covariance_observation
+        return velocity, self._data["velocity_error"] ** 2
 
     def __init__(self, data, covariance_observation=None):
         super().__init__(data, covariance_observation=covariance_observation)
@@ -531,6 +573,9 @@ class VelFromHDres(DataVector):
         velocity = (
             distance_modulus_difference_to_velocity * self._data["dmu"]
             - distance_modulus_difference_to_velocity * parameter_values_dict["M_0"]
+        )
+        velocity = vector_utils.subtract_zero_point_velocity(
+            velocity, parameter_values_dict
         )
 
         if self._covariance_observation is None:

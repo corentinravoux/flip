@@ -450,7 +450,7 @@ class DensMesh(Dens):
         )
         self.full_cube = self.cube_axis is not None
 
-    def coarse_grain_density(self, grid, resampler="ngp"):
+    def coarse_grain_density(self, grid, resampler="ngp", counts=False):
         """Average every field of this mesh over the cells of a coarser ``grid``.
 
         Use it to go from a fine to a coarser grid (``interpolate_density`` goes
@@ -466,9 +466,16 @@ class DensMesh(Dens):
         (``ra`` wraps at 2π). Fine NaN values are ignored per key.
         The observation covariance is not carried over.
 
+        With ``counts=True`` (number-count meshes with ``value_data`` D and
+        ``count_random_scaled`` lambda), counts are summed with the window
+        instead: D, lambda and ``count_random`` become window sums,
+        ``density = sum w D / sum w lambda - 1`` and ``density_error =
+        sqrt(sum w^2 lambda) / sum w lambda`` (``1/sqrt(sum lambda)`` for ``ngp``).
+
         Args:
             grid (DensMesh): Target grid, with cells larger than this one.
             resampler (str): ``ngp`` (mean over each cell), ``cic``, ``tsc`` or ``pcs``.
+            counts (bool): Sum counts instead of averaging density.
 
         Returns:
             DensMesh: New mesh of the same class on the nodes of ``grid``, each
@@ -486,8 +493,27 @@ class DensMesh(Dens):
         for key, value in zip(coordinates[3:], (ra, dec, rcom)):
             if key in self.data:
                 coarse[key] = value
+        summed = ()
+        if counts:
+            summed = ("density", "density_error", "value_data", "count_random")
+            summed += ("count_random_scaled",)
+            lam = self.data["count_random_scaled"]
+            sums = mesh_utils.coarse_grain_counts(
+                self.data["value_data"], lam, x, y, z, x0, h, n,
+                resampler, self.cube_axis,
+            )
+            sum_d, sum_lam, sum_w2_lam = (s[index] for s in sums)
+            filled = sum_lam > 0
+            safe = jnp.where(filled, sum_lam, 1.0)
+            coarse["density"] = jnp.where(filled, sum_d / safe - 1, jnp.nan)
+            error = jnp.sqrt(sum_w2_lam) / safe
+            coarse["density_error"] = jnp.where(filled, error, jnp.nan)
+            coarse["value_data"], coarse["count_random_scaled"] = sum_d, sum_lam
+            if "count_random" in self.data:  # proportional to count_random_scaled
+                ratio = jnp.nansum(self.data["count_random"]) / jnp.nansum(lam)
+                coarse["count_random"] = sum_lam * ratio
         for key, value in self.data.items():
-            if key in coordinates:
+            if key in coordinates or key in summed:
                 continue
             if not self.full_cube:
                 cube = mesh_utils.coarse_grain_points(

@@ -760,7 +760,7 @@ def paint_moments(
     return mean, variance
 
 
-def _coarse_grain_impl(density, fine_axis, x0, h, n, resampler, xp):
+def _coarse_matrix(fine_axis, x0, h, n, resampler, xp):
     n_fine = fine_axis.shape[0]
     # One-axis weights of each fine node on the coarse nodes, as in paint
     # (non-periodic). The 1e-6 shift (in coarse cells) sends fine nodes lying
@@ -783,17 +783,21 @@ def _coarse_grain_impl(density, fine_axis, x0, h, n, resampler, xp):
     else:
         matrix = jnp.zeros((n, n_fine), dtype=weight.dtype)
         matrix = matrix.at[index, fine].add(weight)
+    return matrix
 
+
+def _separable_sum(field, matrix, xp):
     # The window is separable: apply the one-axis matrix along each axis.
-    def separable_sum(field):
-        field = field.reshape((n_fine, n_fine, n_fine))
-        return xp.einsum(
-            "ai,bj,ck,ijk->abc", matrix, matrix, matrix, field, optimize=True
-        )
+    n_fine = matrix.shape[1]
+    field = field.reshape((n_fine, n_fine, n_fine))
+    return xp.einsum("ai,bj,ck,ijk->abc", matrix, matrix, matrix, field, optimize=True)
 
+
+def _coarse_grain_impl(density, fine_axis, x0, h, n, resampler, xp):
+    matrix = _coarse_matrix(fine_axis, x0, h, n, resampler, xp)
     finite = xp.isfinite(density)
-    weighted = separable_sum(xp.where(finite, density, 0.0))
-    weights = separable_sum(finite.astype(density.dtype))
+    weighted = _separable_sum(xp.where(finite, density, 0.0), matrix, xp)
+    weights = _separable_sum(finite.astype(density.dtype), matrix, xp)
     filled = weights > 0
     coarse = xp.where(filled, weighted / xp.where(filled, weights, 1.0), xp.nan)
     return coarse.reshape(n**3)
@@ -913,6 +917,68 @@ def coarse_grain_points(x, y, z, density, x0, h, n, resampler="ngp", backend=Non
     if xp is np:
         return _coarse_grain_points_impl(x, y, z, density, x0, h, n, resampler, np)
     return _coarse_grain_points_jax(x, y, z, density, x0, h, n=n, resampler=resampler)
+
+
+def coarse_grain_counts(
+    data, randoms, x, y, z, x0, h, n, resampler="ngp", fine_axis=None, backend=None
+):
+    """Window sums ``sum w D``, ``sum w lambda`` and ``sum w^2 lambda`` on a coarse grid.
+
+    Same window and arguments as :func:`coarse_grain_points`, with ``data`` and
+    ``randoms`` the fine counts ``D`` and ``lambda``. With ``fine_axis`` (full
+    fine cube) the separable path of :func:`coarse_grain` is used instead.
+    Returns three arrays of shape ``(n**3,)``.
+    """
+    xp = get_array_module(backend)
+    data, randoms = xp.asarray(data), xp.asarray(randoms)
+    n, resampler = int(n), get_resampler(resampler)
+    if fine_axis is not None:
+        matrix = _coarse_matrix(xp.asarray(fine_axis), x0, h, n, resampler, xp)
+        # w^2 is separable too: square the one-axis matrix.
+        pairs = ((data, matrix), (randoms, matrix), (randoms, matrix**2))
+        return tuple(_separable_sum(f, m, xp).reshape(n**3) for f, m in pairs)
+
+    positions = xp.stack([xp.asarray(c) for c in (x, y, z)], axis=-1)
+    values = xp.stack([data, randoms], axis=-1)
+    if xp is np:
+        return _counts_points_impl(positions, values, x0, h, n, resampler, np)
+    return _counts_points_jax(positions, values, x0, h, n=n, resampler=resampler)
+
+
+def _counts_points_impl(positions, values, x0, h, n, resampler, xp):
+    scale = xp.full(3, 1.0 / h, dtype=positions.dtype)
+    translate = xp.full(3, 1e-6 - x0 / h, dtype=positions.dtype)
+
+    def add_chunk(sums, chunk):
+        # One stencil per node, shared by the three sums.
+        index, w = _stencil(
+            chunk[0], None, (n,) * 3, resampler, scale, translate, (0,) * 3, None, xp
+        )
+        d, lam = chunk[1][:, None, 0], chunk[1][:, None, 1]
+        terms = xp.stack([w * d, w * lam, w * w * lam], axis=-1).reshape(-1, 3)
+        index = index.ravel()
+        if xp is np:
+            return sums + np.stack([np.bincount(index, t, n**3) for t in terms.T], -1)
+        return sums.at[index].add(terms, mode="promise_in_bounds")
+
+    sums = xp.zeros((n**3, 3), dtype=positions.dtype)
+    size = _get_chunk_size(None, positions.shape[0], resampler, 3)
+    if xp is np:
+        for s in range(0, positions.shape[0], size):
+            sums = add_chunk(sums, (positions[s : s + size], values[s : s + size]))
+    else:
+        # Padded nodes have zero counts and add nothing.
+        chunks = (_split_chunks(positions, size), _split_chunks(values, size))
+        sums, _ = jax.lax.scan(lambda s, c: (add_chunk(s, c), None), sums, chunks)
+    return sums[:, 0], sums[:, 1], sums[:, 2]
+
+
+def _counts_points_jax(positions, values, x0, h, n, resampler):
+    return _counts_points_impl(positions, values, x0, h, n, resampler, jnp)
+
+
+if jax_installed:
+    _counts_points_jax = jax.jit(_counts_points_jax, static_argnames=("n", "resampler"))
 
 
 def full_cube_axis(x, y, z, backend=None):

@@ -45,26 +45,17 @@ def _variance_from_errors(
 
 def _variance_from_covariance(
     covariance_observation,
-    number_datapoints,
     alpha,
     beta,
     sigma_M,
 ):
-
-    weights_observation_covariance = jnp.array(
-        [
-            1.0,
-            alpha,
-            -beta,
-        ]
-    )
-    jacobian = jnp.kron(
-        weights_observation_covariance,
-        jnp.eye(number_datapoints),
-    )
+    # Jacobian [I, diag(alpha), -beta I] on the (mb, x1, c) blocks; alpha is a
+    # scalar or a per-object slope. The size comes from the static shape so
+    # that the function can be jitted.
+    identity = jnp.eye(covariance_observation.shape[0] // 3)
+    jacobian = jnp.hstack([identity, identity * alpha, -beta * identity])
     variance_distance_modulus = (
-        jacobian @ covariance_observation @ jacobian.T
-        + jnp.eye(number_datapoints) * sigma_M**2
+        jacobian @ covariance_observation @ jacobian.T + identity * sigma_M**2
     )
 
     return variance_distance_modulus
@@ -158,32 +149,41 @@ class VelTrippRelation(DataVector):
             if jax_installed:
                 self._host_matrix = BCOO.from_scipy_sparse(self._host_matrix)
 
+    def stretch_slope(self, parameter_values_dict):
+        """Derivative of the stretch term with respect to `x1`.
+
+        Args:
+            parameter_values_dict (dict): Includes `alpha`.
+
+        Returns:
+            float: `alpha`.
+        """
+        return parameter_values_dict["alpha"]
+
+    def stretch_correction(self, parameter_values_dict):
+        """Stretch term of the distance modulus.
+
+        Args:
+            parameter_values_dict (dict): Includes `alpha`.
+
+        Returns:
+            ndarray: `alpha * x1` per object.
+        """
+        return parameter_values_dict["alpha"] * self._data["x1"]
+
     def compute_observed_distance_modulus(self, parameter_values_dict):
         """Compute observed distance modulus from SALT2 fit parameters.
 
         Args:
-            parameter_values_dict (dict): Includes `alpha`, `beta`, `M_0`, optionally `gamma`.
+            parameter_values_dict (dict): Includes the stretch parameters (see
+                `stretch_correction`), `beta`, `M_0`, optionally `gamma`.
 
         Returns:
             ndarray: Distance modulus per object.
         """
-
-        if (
-            "alpha_low" in parameter_values_dict
-            and "alpha_high" in parameter_values_dict
-            and "x1_treshold" in parameter_values_dict
-        ):
-            alpha = jnp.where(
-                self._data["x1"] < parameter_values_dict["x1_treshold"],
-                parameter_values_dict["alpha_low"],
-                parameter_values_dict["alpha_high"],
-            )
-        else:
-            alpha = parameter_values_dict["alpha"]
-
         observed_distance_modulus = (
             self._data["mb"]
-            + alpha * self._data["x1"]
+            + self.stretch_correction(parameter_values_dict)
             - parameter_values_dict["beta"] * self._data["c"]
             - parameter_values_dict["M_0"]
         )
@@ -228,11 +228,13 @@ class VelTrippRelation(DataVector):
         """Compute variance/covariance of observed SALT2 distance modulus.
 
         Args:
-            parameter_values_dict (dict): Includes `alpha`, `beta`, and `sigma_M`.
+            parameter_values_dict (dict): Includes the stretch parameters (see
+                `stretch_slope`), `beta`, and `sigma_M`.
 
         Returns:
             float|ndarray: Variance or covariance depending on inputs.
         """
+        stretch_slope = self.stretch_slope(parameter_values_dict)
         if self._covariance_observation is None:
 
             variance_distance_modulus = _variance_from_errors(
@@ -242,7 +244,7 @@ class VelTrippRelation(DataVector):
                 self._data["cov_mb_x1"],
                 self._data["cov_mb_c"],
                 self._data["cov_x1_c"],
-                parameter_values_dict["alpha"],
+                stretch_slope,
                 parameter_values_dict["beta"],
                 parameter_values_dict["sigma_M"],
             )
@@ -255,8 +257,7 @@ class VelTrippRelation(DataVector):
         else:
             variance_distance_modulus = _variance_from_covariance(
                 self._covariance_observation,
-                self._number_datapoints,
-                parameter_values_dict["alpha"],
+                stretch_slope,
                 parameter_values_dict["beta"],
                 parameter_values_dict["sigma_M"],
             )
@@ -319,6 +320,47 @@ class VelTrippRelation(DataVector):
         )
 
         return velocities, velocity_variance
+
+
+class VelTrippRelationBrokenAlpha(VelTrippRelation):
+    """Tripp relation with a broken stretch slope (Ginolin et al. 2025).
+
+    The stretch term `alpha * x1` becomes `A(x1) * (x1 - x1_0)`, with
+    `A = alpha_low` for `x1 < x1_0` and `alpha_high` otherwise. Both stretch
+    modes share the same magnitude at the break (arXiv:2405.20965, Sect. 4.5);
+    the constant `A * x1_0` is absorbed by `M_0`. The per-object slope also
+    enters the variance.
+    """
+
+    _free_par = ["alpha_low", "alpha_high", "x1_0", "beta", "M_0", "sigma_M"]
+
+    def stretch_slope(self, parameter_values_dict):
+        """Per-object stretch slope.
+
+        Args:
+            parameter_values_dict (dict): Includes `alpha_low`, `alpha_high`, `x1_0`.
+
+        Returns:
+            ndarray: `alpha_low` where `x1 < x1_0`, `alpha_high` elsewhere.
+        """
+        return jnp.where(
+            self._data["x1"] < parameter_values_dict["x1_0"],
+            parameter_values_dict["alpha_low"],
+            parameter_values_dict["alpha_high"],
+        )
+
+    def stretch_correction(self, parameter_values_dict):
+        """Broken-line stretch term, continuous at `x1_0`.
+
+        Args:
+            parameter_values_dict (dict): Includes `alpha_low`, `alpha_high`, `x1_0`.
+
+        Returns:
+            ndarray: `A(x1) * (x1 - x1_0)` per object.
+        """
+        return self.stretch_slope(parameter_values_dict) * (
+            self._data["x1"] - parameter_values_dict["x1_0"]
+        )
 
 
 class VelCandleStandardized(DataVector):

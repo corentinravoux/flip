@@ -113,6 +113,18 @@ $$
 If the data contain a `host_logmass` field, an additional mass-step free parameter `gamma` is added (split at
 `host_logmass > 10`).
 
+[`VelTrippRelationBrokenAlpha`][flip.data_vector.snia_vectors.VelTrippRelationBrokenAlpha] replaces the single
+slope `alpha` by the broken-α relation of
+[Ginolin et al. 2025](https://arxiv.org/abs/2405.20965) (Sect. 4.5), continuous at the break `x1_0`:
+
+$$
+\alpha x_1 \;\to\; \mathcal{A}(x_1)\,(x_1 - x_1^0), \qquad
+\mathcal{A}(x_1) = \begin{cases}\alpha_\mathrm{low} & x_1 < x_1^0\\ \alpha_\mathrm{high} & \text{otherwise}\end{cases}
+$$
+
+The free parameters become `alpha_low`, `alpha_high`, `x1_0` (ZTF DR2: 0.271, 0.083, −0.48) and the per-object
+slope also enters the variance. The constant $\alpha x_1^0$ is absorbed by `M_0`.
+
 ```python
 import pandas as pd
 from flip import data_vector

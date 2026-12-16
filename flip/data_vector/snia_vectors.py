@@ -87,13 +87,13 @@ class VelTrippRelation(DataVector):
 
     @property
     def conditional_free_par(self):
-        """Conditionally required parameters based on host mass.
+        """Conditionally required parameters based on the environmental step.
 
         Returns:
-            list[str]: Includes `gamma` when `host_logmass` is present.
+            list[str]: Includes `gamma` when `host_logmass` or `p` is present.
         """
         _cond_fpar = []
-        if "host_logmass" in self.data:
+        if "host_logmass" in self.data or "p" in self.data:
             _cond_fpar += ["gamma"]
         return _cond_fpar
 
@@ -116,8 +116,15 @@ class VelTrippRelation(DataVector):
             mass_step (float): Threshold for host mass step correction.
 
         Raises:
-            ValueError: If covariance shape is not adapted
+            ValueError: If covariance shape is not adapted, or if the data
+                contain both `p` and `host_logmass` (both steps would share
+                the single parameter `gamma`).
         """
+        if "p" in data and "host_logmass" in data:
+            raise ValueError(
+                "The data contain both `p` and `host_logmass`: both steps would "
+                "use the same `gamma`. Keep only one of the two fields."
+            )
         super().__init__(data, covariance_observation=covariance_observation)
         self.optional_covariance_observed_distance_modulus = (
             optional_covariance_observed_distance_modulus
@@ -187,15 +194,19 @@ class VelTrippRelation(DataVector):
             - parameter_values_dict["beta"] * self._data["c"]
             - parameter_values_dict["M_0"]
         )
-        if "p" in self._data and "gamma" in parameter_values_dict:
-            observed_distance_modulus += (
+        if "p" in self._data:
+            # p = P(tracer < cut); -gamma p as in Ginolin et al. 2025, Sect. 4.1,
+            # same sign convention as the host_logmass step below.
+            observed_distance_modulus -= (
                 parameter_values_dict["gamma"] * self._data["p"]
             )
 
         if "host_logmass" in self.data:
-            mask = self._data["host_logmass"] > 10
-            observed_distance_modulus[mask] += parameter_values_dict["gamma"] / 2
-            observed_distance_modulus[~mask] -= parameter_values_dict["gamma"] / 2
+            observed_distance_modulus += jnp.where(
+                self._data["host_logmass"] > self._mass_step,
+                parameter_values_dict["gamma"] / 2,
+                -parameter_values_dict["gamma"] / 2,
+            )
 
         return observed_distance_modulus
 
@@ -420,6 +431,7 @@ class VelCandleStandardized(DataVector):
                 )
         self.velocity_estimator = velocity_estimator
         self.h = h
+        self._host_matrix = None
 
     def compute_observed_distance_modulus(self, parameter_values_dict):
         """Compute observed distance modulus from SALT2 fit parameters.

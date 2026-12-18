@@ -25,7 +25,7 @@ pip install -e ".[docs]"
 
 ## Requirements
 
-**Mandatory:** `pandas`, `numpy`, `scipy >= 1.15`, `matplotlib`, `importlib-metadata`, `astropy`, `mpmath`,
+**Mandatory:** `pandas`, `numpy`, `scipy >= 1.15`, `matplotlib`, `importlib-metadata`, `astropy`,
 `sympy`, `pyarrow`.
 
 **Optional**, enabling extra subpackages or acceleration:

@@ -63,6 +63,56 @@ def simplify_term(
     return term_simplified
 
 
+gaussian_moment = sy.Function("gaussian_moment")
+
+
+def integrate_gaussian_damped_term(term_F, variables, legendre_orders):
+    r"""Integrate a Gaussian-damped term with Legendre polynomials over mu in [-1, 1].
+
+    For F = Q(mu_1, ..., mu_n) exp(-sum_i a_i mu_i^2), with Q a polynomial,
+    the integral of F prod_i P_{l_i}(mu_i) is, for each monomial of Q, a
+    product over i of int mu_i^p P_{l_i}(mu_i) exp(-a_i mu_i^2) dmu_i. Each
+    factor is a sum of the moments J_p(a) = int_{-1}^{1} mu^p exp(-a mu^2) dmu,
+    written as `gaussian_moment(p, a)` and evaluated by
+    `flip.covariance.analytical.moments.gaussian_moment`. The erf/exp closed
+    form given by sympy cancels catastrophically at small k sigma_g; this form
+    does not. The factors are kept unexpanded, so that the cancellation between
+    Legendre coefficients stays within one variable.
+
+    Args:
+        term_F: Geometric term F_ab,n with one exponential, Gaussian in mu.
+        variables: Angular symbols (mu,) or (mu1, mu2).
+        legendre_orders: Legendre order for each angular variable.
+
+    Returns:
+        Sympy expression in `gaussian_moment`, k and the model parameters.
+    """
+    exponentials = term_F.atoms(sy.exp)
+    if len(exponentials) != 1:
+        raise ValueError(f"{term_F} must contain exactly one exponential")
+    exponential = exponentials.pop()
+    argument = sy.expand(exponential.args[0])
+    damping = [-argument.coeff(v**2) for v in variables]
+    if any(a.has(*variables) for a in damping) or (
+        sy.simplify(argument + sum(a * v**2 for a, v in zip(damping, variables))) != 0
+    ):
+        raise ValueError(f"The exponential of {term_F} must be Gaussian in mu")
+    polynomial = sy.Poly(sy.expand(sy.simplify(term_F / exponential)), *variables)
+    integral = sy.Integer(0)
+    for powers, coefficient in polynomial.terms():
+        for v, p, l, a in zip(variables, powers, legendre_orders, damping):
+            factor = sy.Integer(0)
+            legendre_times_power = sy.Poly(legendre_poly(l, x=v) * v**p, v)
+            for (q,), c in legendre_times_power.terms():
+                if q % 2 == 0:
+                    factor += c * (
+                        sy.Rational(2, q + 1) if a == 0 else gaussian_moment(q, a)
+                    )
+            coefficient *= factor
+        integral += coefficient
+    return integral
+
+
 def generate_MN_ab_i_l_function_wide_angle(
     term_F,
     ell,
@@ -88,10 +138,16 @@ def generate_MN_ab_i_l_function_wide_angle(
     """
     theta, phi = sy.symbols("theta phi")
     mu1, mu2 = sy.symbols("mu1 mu2")
-    integral_mu1_M_l = sy.integrate(term_F * legendre_poly(l1, x=mu1), (mu1, -1, 1))
-    integral_mu1_mu2_M_l = sy.integrate(
-        integral_mu1_M_l * legendre_poly(l2, x=mu2), (mu2, -1, 1)
-    )
+    gaussian_damped = term_F.has(sy.exp)
+    if gaussian_damped:
+        integral_mu1_mu2_M_l = integrate_gaussian_damped_term(
+            term_F, (mu1, mu2), (l1, l2)
+        )
+    else:
+        integral_mu1_M_l = sy.integrate(term_F * legendre_poly(l1, x=mu1), (mu1, -1, 1))
+        integral_mu1_mu2_M_l = sy.integrate(
+            integral_mu1_M_l * legendre_poly(l2, x=mu2), (mu2, -1, 1)
+        )
     term_N_l_l1_l2 = 0
     for m in range(-ell, ell + 1):
         for m1 in range(-l1, l1 + 1):
@@ -115,16 +171,19 @@ def generate_MN_ab_i_l_function_wide_angle(
                     * sy.Ynm(l2, m2, theta / 2, sy.pi)
                 )
                 term_N_l_l1_l2 = term_N_l_l1_l2 + term_N_l_l1_l2_m_m1_m2
-    term_M_l_l1_l2 = (1 / sy.Rational(4)) * integral_mu1_mu2_M_l.expand(func=True)
+    if not gaussian_damped:
+        integral_mu1_mu2_M_l = integral_mu1_mu2_M_l.expand(func=True)
+    term_M_l_l1_l2 = (1 / sy.Rational(4)) * integral_mu1_mu2_M_l
     term_N_l_l1_l2 = (
         term_N_prefactor
         * (sy.Rational(4) * sy.pi) ** 2
         * term_N_l_l1_l2.expand(func=True)
     )
-    term_M_l_l1_l2 = simplify_term(
-        term_M_l_l1_l2,
-        simplification_method="simplify_iteration",
-    )
+    if not gaussian_damped:
+        term_M_l_l1_l2 = simplify_term(
+            term_M_l_l1_l2,
+            simplification_method="simplify_iteration",
+        )
     term_N_l_l1_l2 = simplify_term(
         term_N_l_l1_l2,
         simplification_method="tr8_iteration",
@@ -151,17 +210,20 @@ def generate_MN_ab_i_l_function_parallel_plane(term_F, ell):
     """
     phi = sy.symbols("phi")
     mu = sy.symbols("mu")
-    M_l = sy.Rational(1 / 2) * sy.integrate(
-        term_F * legendre_poly(ell, x=mu), (mu, -1, 1)
-    )
+    if term_F.has(sy.exp):
+        M_l = sy.Rational(1, 2) * integrate_gaussian_damped_term(term_F, (mu,), (ell,))
+    else:
+        M_l = sy.Rational(1 / 2) * sy.integrate(
+            term_F * legendre_poly(ell, x=mu), (mu, -1, 1)
+        )
+        M_l = simplify_term(
+            M_l.expand(func=True),
+            simplification_method="simplify_iteration",
+        )
     # The sy.pi term is directly linked to the definition of r chosen in flip.
     # For the order of term chosen, the sy.pi must be added here.
     # If not, it will give wrong results for cross-terms (gv).
     N_l = sy.Rational(2 * ell + 1) * legendre_poly(ell, x=sy.cos(sy.pi - phi))
-    M_l = simplify_term(
-        M_l.expand(func=True),
-        simplification_method="simplify_iteration",
-    )
     N_l = simplify_term(
         N_l.expand(func=True),
         simplification_method="tr8_iteration",
@@ -211,17 +273,15 @@ def write_output(
     f.write("import numpy\n")
     f.write("import scipy\n")
     f.write("\n")
+    f.write("from flip.covariance.analytical.moments import gaussian_moment\n")
+    f.write("\n")
     f.write("\n")
     f.write("def set_backend(module):\n")
     f.write("    global np, erf\n")
     f.write("""    if module == "numpy":\n""")
     f.write("        np = numpy\n")
     f.write("        erf = scipy.special.erf\n")
-    f.write("""    elif module == "mpmath":\n""")
-    f.write("        import mpmath\n")
     f.write("\n")
-    f.write("        np = mpmath.mp\n")
-    f.write("        erf = mpmath.erf\n")
     f.write("\n")
     f.write("""set_backend("numpy")\n""")
     f.write("\n")
@@ -255,7 +315,7 @@ def write_output(
                 dict_j[f"{type}_{t}_{ell}"] = len(list_M_ab_i_l)
                 for j in range(len(list_M_ab_i_l)):
                     M_ab_i_l_j = (
-                        pycode(list_M_ab_i_l[j])
+                        pycode(list_M_ab_i_l[j], allow_unknown_functions=True)
                         .replace("math.erf", "erf")
                         .replace("math.", "np.")
                     )
@@ -413,7 +473,7 @@ def generate_flip_terms(config_file, filename=None, number_worker=8):
         wide_angle: true                 # F(k, mu1, mu2) if true, F(k, mu) if false
         additional_parameters: [sig_g]   # extra arguments of the M functions
         multi_index_model: false
-        regularize_M_terms: null         # or {gg: mpmath, gv: mpmath, vv: null}
+        regularize_M_terms: null         # or {gg: savgol, gv: lowk_asymptote, vv: null}
         terms:
           vv:                            # field pair (gg, gv, vv)
             '0':                         # term index n

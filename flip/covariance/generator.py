@@ -29,7 +29,6 @@ _avail_models = [
 
 _avail_regularization_option = [
     None,
-    "mpmath",
     "savgol",
     "lowk_asymptote",
 ]
@@ -322,13 +321,11 @@ def regularize_M(
     savgol_polynomial=3,
     lowk_unstable_threshold=0.1,
     lowk_unstable_mean_filtering=10,
-    mpmmath_decimal_precision=50,
 ):
     """Evaluate and optionally regularize M(k) term.
 
     Applies one of the supported regularizations to stabilize numerical
-    behavior (mpmath high-precision, Savitzky–Golay smoothing, or low-k
-    asymptote detection).
+    behavior (Savitzky–Golay smoothing or low-k asymptote detection).
 
     Args:
         M_function (callable): Function returning M(k) given additional parameters.
@@ -341,7 +338,6 @@ def regularize_M(
         savgol_polynomial (int): Polynomial order for Savitzky–Golay.
         lowk_unstable_threshold (float): Threshold for low-k asymptote detection.
         lowk_unstable_mean_filtering (int): Window for mean filtering indices.
-        mpmmath_decimal_precision (int): Decimal precision for mpmath.
 
     Returns:
         ndarray: Evaluated M(k) after regularization.
@@ -353,23 +349,6 @@ def regularize_M(
 
         if regularization_option is None:
             return M_function(*additional_parameters_values)(wavenumber)
-
-        elif regularization_option == "mpmath":
-            import mpmath
-
-            flip_terms.set_backend("mpmath")
-            mpmath.mp.dps = mpmmath_decimal_precision
-            wavenumber_mpmath = wavenumber * mpmath.mpf(1)
-            additional_parameters_values_mpf = tuple(
-                [mpmath.mpf(par) for par in additional_parameters_values]
-            )
-            M_function_evaluated = np.array(
-                np.frompyfunc(M_function(*additional_parameters_values_mpf), 1, 1)(
-                    wavenumber_mpmath
-                ).tolist(),
-                dtype=float,
-            )
-            flip_terms.set_backend("numpy")
 
         elif regularization_option == "savgol":
             M_function_evaluated = M_function(*additional_parameters_values)(wavenumber)

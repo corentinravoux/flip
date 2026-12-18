@@ -5,10 +5,7 @@ wide_angle: true
 additional_parameters:
 - sig_g
 multi_index_model: false
-regularize_M_terms:
-  gg: mpmath
-  gv: mpmath
-  vv: null
+regularize_M_terms: null
 terms:
   gg:
     '0':

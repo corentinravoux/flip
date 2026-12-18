@@ -270,20 +270,10 @@ def write_output(
 
     """
     f = open(filename, "w")
-    f.write("import numpy\n")
-    f.write("import scipy\n")
+    f.write("import numpy as np\n")
+    f.write("from scipy.special import erf\n")
     f.write("\n")
     f.write("from flip.covariance.analytical.moments import gaussian_moment\n")
-    f.write("\n")
-    f.write("\n")
-    f.write("def set_backend(module):\n")
-    f.write("    global np, erf\n")
-    f.write("""    if module == "numpy":\n""")
-    f.write("        np = numpy\n")
-    f.write("        erf = scipy.special.erf\n")
-    f.write("\n")
-    f.write("\n")
-    f.write("""set_backend("numpy")\n""")
     f.write("\n")
     f.write("\n")
     dict_terms = {}
@@ -322,7 +312,7 @@ def write_output(
                     N_ab_i_l_j = (
                         pycode(list_N_ab_i_l[j])
                         .replace("math.erf", "erf")
-                        .replace("math.", "np.")
+                        .replace("math.", "xp.")
                     )
 
                     additional_str = ""
@@ -336,7 +326,7 @@ def write_output(
                     f.write("    return func\n")
                     f.write("\n")
 
-                    f.write(f"def N_{type}_{t}_{ell}_{j}(theta,phi):\n")
+                    f.write(f"def N_{type}_{t}_{ell}_{j}(theta, phi, xp=np):\n")
                     f.write(f"    return({N_ab_i_l_j})\n")
                     f.write("\n")
 

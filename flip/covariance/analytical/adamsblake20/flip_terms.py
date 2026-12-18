@@ -1,17 +1,7 @@
-import numpy
-import scipy
+import numpy as np
+from scipy.special import erf
 
 from flip.covariance.analytical.moments import gaussian_moment
-
-
-def set_backend(module):
-    global np, erf
-    if module == "numpy":
-        np = numpy
-        erf = scipy.special.erf
-
-
-set_backend("numpy")
 
 
 def M_gg_0_0_0(sig_g):
@@ -21,7 +11,7 @@ def M_gg_0_0_0(sig_g):
     return func
 
 
-def N_gg_0_0_0(theta, phi):
+def N_gg_0_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -34,8 +24,8 @@ def M_gg_0_2_0(sig_g):
     return func
 
 
-def N_gg_0_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_0_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_0_4_0(sig_g):
@@ -49,8 +39,8 @@ def M_gg_0_4_0(sig_g):
     return func
 
 
-def N_gg_0_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_0_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_1_0_0(sig_g):
@@ -60,7 +50,7 @@ def M_gg_1_0_0(sig_g):
     return func
 
 
-def N_gg_1_0_0(theta, phi):
+def N_gg_1_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -73,8 +63,8 @@ def M_gg_1_2_0(sig_g):
     return func
 
 
-def N_gg_1_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_1_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_1_4_0(sig_g):
@@ -88,8 +78,8 @@ def M_gg_1_4_0(sig_g):
     return func
 
 
-def N_gg_1_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_1_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_2_0_0(sig_g):
@@ -99,7 +89,7 @@ def M_gg_2_0_0(sig_g):
     return func
 
 
-def N_gg_2_0_0(theta, phi):
+def N_gg_2_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -112,8 +102,8 @@ def M_gg_2_2_0(sig_g):
     return func
 
 
-def N_gg_2_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_2_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_2_4_0(sig_g):
@@ -127,8 +117,8 @@ def M_gg_2_4_0(sig_g):
     return func
 
 
-def N_gg_2_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_2_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gv_0_1_0(sig_g):
@@ -138,8 +128,8 @@ def M_gv_0_1_0(sig_g):
     return func
 
 
-def N_gv_0_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_0_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_0_3_0(sig_g):
@@ -156,8 +146,8 @@ def M_gv_0_3_0(sig_g):
     return func
 
 
-def N_gv_0_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_0_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_1_1_0(sig_g):
@@ -167,8 +157,8 @@ def M_gv_1_1_0(sig_g):
     return func
 
 
-def N_gv_1_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_1_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_1_3_0(sig_g):
@@ -185,8 +175,8 @@ def M_gv_1_3_0(sig_g):
     return func
 
 
-def N_gv_1_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_1_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_vv_0_0_0(sig_g):
@@ -196,7 +186,7 @@ def M_vv_0_0_0(sig_g):
     return func
 
 
-def N_vv_0_0_0(theta, phi):
+def N_vv_0_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -207,8 +197,8 @@ def M_vv_0_2_0(sig_g):
     return func
 
 
-def N_vv_0_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_0_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 dictionary_terms = {"gg": ["0", "1", "2"], "gv": ["0", "1"], "vv": ["0"]}

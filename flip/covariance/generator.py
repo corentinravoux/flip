@@ -27,6 +27,12 @@ _avail_models = [
 ]
 
 
+_available_backend = [
+    "numpy",
+    "jax",
+]
+
+
 _avail_regularization_option = [
     None,
     "savgol",
@@ -146,7 +152,6 @@ def precompute_M_terms(
     flip_terms = importlib.import_module(
         f"flip.covariance.analytical.{model_name}.flip_terms", package=__package__
     )
-    flip_terms.set_backend("numpy")
     dictionary_subterms = flip_terms.dictionary_subterms
     regularize_M_terms = flip_terms.regularize_M_terms
 
@@ -225,7 +230,6 @@ def coefficient_hankel(
     flip_terms = importlib.import_module(
         f"flip.covariance.analytical.{model_name}.flip_terms", package=__package__
     )
-    flip_terms.set_backend("numpy")
 
     cov_ab_i = 0
     for (ell, j), (M_ab_i_l_j_evaluated, hankel_table) in precomputed_M_terms.items():
@@ -290,7 +294,6 @@ def coefficient_trapezoid(
     flip_terms = importlib.import_module(
         f"flip.covariance.analytical.{model_name}.flip_terms", package=__package__
     )
-    flip_terms.set_backend("numpy")
 
     cov_ab_i = 0
     for (ell, j), (M_ab_i_l_j_evaluated, _) in precomputed_M_terms.items():
@@ -619,6 +622,8 @@ def compute_cov(
     hankel=True,
     los_definition="bisector",
     kmin=None,
+    backend="numpy",
+    chunk_size=2**21,
 ):
     """
     The compute_cov function computes the covariance matrix for a given model.
@@ -633,6 +638,10 @@ def compute_cov(
         size_batch: Split the computation of the covariance matrix in smaller matrices
         number_worker: Specify the number of cores to be used
         hankel: Choose between the hankel transform or the fourier transform
+        backend (str): `"numpy"` (multiprocessing over `number_worker`) or
+            `"jax"` (jitted chunks of pairs, no multiprocessing; Hankel route
+            only, `kmin` not supported).
+        chunk_size (int): Pairs per jitted call for the `"jax"` backend.
         : Compute the covariance matrix for a given model
 
     Returns:
@@ -643,6 +652,27 @@ def compute_cov(
         log.add(
             f"Model {model_name} not available."
             f"Please choose between: {_avail_models}"
+        )
+    if backend not in _available_backend:
+        raise ValueError(
+            f"Backend {backend} not available. Please choose between: {_available_backend}"
+        )
+    if backend == "jax":
+        if not hankel or kmin is not None:
+            raise NotImplementedError(
+                "The jax backend supports hankel=True and kmin=None only"
+            )
+        from flip.covariance import generator_jax
+
+        return generator_jax.compute_cov_jax(
+            model_name,
+            covariance_type,
+            power_spectrum_list,
+            coordinates_density=coordinates_density,
+            coordinates_velocity=coordinates_velocity,
+            additional_parameters_values=additional_parameters_values,
+            los_definition=los_definition,
+            chunk_size=chunk_size,
         )
 
     parameters = compute_coordinates(
@@ -678,6 +708,8 @@ def generate_covariance(
     hankel=True,
     los_definition="bisector",
     kmin=None,
+    backend="numpy",
+    chunk_size=2**21,
 ):
     """
     The generate_flip function computes the covariance matrix for a given model.
@@ -692,6 +724,8 @@ def generate_covariance(
         size_batch: Split the computation of the covariance matrix into smaller batches
         number_worker: Specify the number of cores to use for computing the covariance matrix
         hankel: Decide whether to use the hankel transform or not
+        backend (str): `"numpy"` or `"jax"`, see `compute_cov`.
+        chunk_size (int): Pairs per jitted call for the `"jax"` backend.
         : Define the number of workers to use for the computation
 
     Returns:
@@ -718,6 +752,8 @@ def generate_covariance(
             hankel=hankel,
             los_definition=los_definition,
             kmin=kmin,
+            backend=backend,
+            chunk_size=chunk_size,
         )
         number_densities = len(coordinates_density[0])
     else:
@@ -736,6 +772,8 @@ def generate_covariance(
             hankel=hankel,
             los_definition=los_definition,
             kmin=kmin,
+            backend=backend,
+            chunk_size=chunk_size,
         )
         number_velocities = len(coordinates_velocity[0])
     else:
@@ -754,6 +792,8 @@ def generate_covariance(
             hankel=hankel,
             los_definition=los_definition,
             kmin=kmin,
+            backend=backend,
+            chunk_size=chunk_size,
         )
 
     return covariance_dict, number_densities, number_velocities

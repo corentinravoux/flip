@@ -61,9 +61,41 @@ def _variance_from_covariance(
     return variance_distance_modulus
 
 
+def _conditional_variance_from_errors(
+    e_mb,
+    e_x1,
+    e_c,
+    cov_mb_x1,
+    cov_mb_c,
+    cov_x1_c,
+    sigma_M,
+):
+    # Var(mb | x1, c) per SN: e_mb^2 - c_yx C_xx^-1 c_xy with C_xx the 2x2
+    # (x1, c) block. No alpha or beta: total chi2 determinant.
+    det_xx = e_x1**2 * e_c**2 - cov_x1_c**2
+    explained = (
+        cov_mb_x1**2 * e_c**2
+        - 2 * cov_mb_x1 * cov_mb_c * cov_x1_c
+        + cov_mb_c**2 * e_x1**2
+    ) / det_xx
+    return e_mb**2 - explained + sigma_M**2
+
+
+def _conditional_variance_from_covariance(covariance_observation, sigma_M):
+    # Schur complement of the (x1, c) blocks in the [mb, x1, c] covariance.
+    n = covariance_observation.shape[0] // 3
+    cov_yy = covariance_observation[:n, :n]
+    cov_yx = covariance_observation[:n, n:]
+    cov_xx = covariance_observation[n:, n:]
+    conditional = cov_yy - cov_yx @ jnp.linalg.solve(cov_xx, cov_yx.T)
+    return conditional + jnp.eye(n) * sigma_M**2
+
+
 if jax_installed:
     _variance_from_errors = jit(_variance_from_errors)
     _variance_from_covariance = jit(_variance_from_covariance)
+    _conditional_variance_from_errors = jit(_conditional_variance_from_errors)
+    _conditional_variance_from_covariance = jit(_conditional_variance_from_covariance)
 
 
 class VelTrippRelation(DataVector):
@@ -155,6 +187,11 @@ class VelTrippRelation(DataVector):
             )
             if jax_installed:
                 self._host_matrix = BCOO.from_scipy_sparse(self._host_matrix)
+
+        if jax_installed:
+            self.give_data_and_variance_total_chi2_jit = jit(
+                self.give_data_and_variance_total_chi2
+            )
 
     def stretch_slope(self, parameter_values_dict):
         """Derivative of the stretch term with respect to `x1`.
@@ -331,6 +368,73 @@ class VelTrippRelation(DataVector):
         )
 
         return velocities, velocity_variance
+
+    def give_data_and_variance_total_chi2(self, parameter_values_dict):
+        """Velocities with the two variances of the total chi2 (Ginolin et al. 2025b).
+
+        The total chi2 fits the true (x1, c) of each SN as free parameters.
+        For a relation linear in (x1, c), minimising over them gives the usual
+        chi2 (variance of `give_data_and_variance`), while the determinant is
+        the one of the joint (mb, x1, c) covariance: up to a constant, the
+        variance of mb given (x1, c), which depends on neither alpha nor beta.
+
+        Args:
+            parameter_values_dict (dict): Relation parameters and `sigma_M`.
+
+        Returns:
+            tuple: `(velocities, velocity_variance, velocity_variance_determinant)`.
+
+        Raises:
+            NotImplementedError: With `host_group_id` (the grouping weights
+                depend on the variance).
+        """
+        if self._host_matrix is not None:
+            raise NotImplementedError("total chi2 is not implemented with host groups")
+
+        velocities, velocity_variance = self.give_data_and_variance(
+            parameter_values_dict
+        )
+        distance_modulus_difference_to_velocity = (
+            vector_utils.redshift_dependence_velocity(
+                self._data, self.velocity_estimator, **parameter_values_dict
+            )
+        )
+        if self._covariance_observation is None:
+            variance_determinant = _conditional_variance_from_errors(
+                self._data["e_mb"],
+                self._data["e_x1"],
+                self._data["e_c"],
+                self._data["cov_mb_x1"],
+                self._data["cov_mb_c"],
+                self._data["cov_x1_c"],
+                parameter_values_dict["sigma_M"],
+            )
+            if self.optional_covariance_observed_distance_modulus is not None:
+                variance_determinant = (
+                    jnp.diag(variance_determinant)
+                    + self.optional_covariance_observed_distance_modulus
+                )
+        else:
+            variance_determinant = _conditional_variance_from_covariance(
+                self._covariance_observation, parameter_values_dict["sigma_M"]
+            )
+            if self.optional_covariance_observed_distance_modulus is not None:
+                variance_determinant += (
+                    self.optional_covariance_observed_distance_modulus
+                )
+
+        if variance_determinant.ndim == 1:
+            velocity_variance_determinant = (
+                variance_determinant * distance_modulus_difference_to_velocity**2
+            )
+        else:
+            velocity_variance_determinant = (
+                distance_modulus_difference_to_velocity[:, None]
+                * variance_determinant
+                * distance_modulus_difference_to_velocity[None, :]
+            )
+
+        return velocities, velocity_variance, velocity_variance_determinant
 
 
 class VelTrippRelationBrokenAlpha(VelTrippRelation):

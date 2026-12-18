@@ -117,7 +117,8 @@ class BaseFitter(abc.ABC):
         Args:
             likelihood_type (str): One of `multivariate_gaussian`,
                 `multivariate_gaussian_interp1d`, `multivariate_gaussian_projected`,
-                `multivariate_gaussian_projected_interp1d`.
+                `multivariate_gaussian_projected_interp1d`,
+                `multivariate_gaussian_total_chi2`.
 
         Returns:
             type: Likelihood class.
@@ -133,11 +134,14 @@ class BaseFitter(abc.ABC):
             likelihood_class = flik.MultivariateGaussianLikelihoodProjected
         elif likelihood_type == "multivariate_gaussian_projected_interp1d":
             likelihood_class = flik.MultivariateGaussianLikelihoodProjectedInterpolate1D
+        elif likelihood_type == "multivariate_gaussian_total_chi2":
+            likelihood_class = flik.MultivariateGaussianLikelihoodTotalChi2
         else:
             raise ValueError(
                 f"Unknown likelihood type {likelihood_type}. Choose between "
                 "multivariate_gaussian, multivariate_gaussian_interp1d, "
-                "multivariate_gaussian_projected, multivariate_gaussian_projected_interp1d"
+                "multivariate_gaussian_projected, multivariate_gaussian_projected_interp1d, "
+                "multivariate_gaussian_total_chi2"
             )
         return likelihood_class
 

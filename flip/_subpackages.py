@@ -38,7 +38,7 @@ SUBPACKAGES = {
         },
     },
     "covariance": {
-        "required": ["numpy", "scipy", "sympy", "mpmath"],
+        "required": ["numpy", "scipy", "sympy"],
         "optional": {
             "minuit fitter": ["iminuit"],
             "mcmc fitter": ["emcee"],

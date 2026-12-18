@@ -4,6 +4,5 @@ scipy >= 1.15
 matplotlib
 importlib-metadata
 astropy
-mpmath
 sympy
 pyarrow

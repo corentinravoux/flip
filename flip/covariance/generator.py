@@ -27,9 +27,14 @@ _avail_models = [
 ]
 
 
+_available_backend = [
+    "numpy",
+    "jax",
+]
+
+
 _avail_regularization_option = [
     None,
-    "mpmath",
     "savgol",
     "lowk_asymptote",
 ]
@@ -63,7 +68,15 @@ def correlation_integration(ell, r, k, integrand):
     return (-1) ** (ell % 2) * integrate.simpson(integrand, x=k)
 
 
-def correlation_hankel(ell, r, k, integrand, hankel_overhead_coefficient=2, kmin=None):
+def correlation_hankel(
+    ell,
+    r,
+    k,
+    integrand,
+    hankel_overhead_coefficient=2,
+    kmin=None,
+    hankel_table=None,
+):
     r"""
     The correlation_hankel function is a wrapper for the PowerToCorrelation function,
     which computes the correlation function from power spectrum using FFTLog (Hamilton 2000).
@@ -76,6 +89,8 @@ def correlation_hankel(ell, r, k, integrand, hankel_overhead_coefficient=2, kmin
         k: Set the kmin and kmax values in the powertocorrelation function
         integrand: Pass the integrand to the correlation_hankel function
         hankel_overhead_coefficient: Determine the minimum r value for which to use the hankel transform
+        hankel_table (tuple, optional): Precomputed `(r_hankel, xi_hankel)`
+            FFTLog transform of `integrand`. Computed here if None.
 
     Returns:
         ndarray: Correlation function $xi_\ell(r)$ combining Hankel and direct integration.
@@ -83,8 +98,9 @@ def correlation_hankel(ell, r, k, integrand, hankel_overhead_coefficient=2, kmin
     Note:
         If l is odd, count a 1j term in the integrand, without the need for adding it
     """
-    Hankel = PowerToCorrelation(k, ell=ell, q=0, complex=False)
-    r_hankel, xi_hankel = Hankel(integrand)
+    if hankel_table is None:
+        hankel_table = PowerToCorrelation(k, ell=ell, q=0, complex=False)(integrand)
+    r_hankel, xi_hankel = hankel_table
     mask = r < np.min(r_hankel) * hankel_overhead_coefficient
     if np.any(r > np.max(r_hankel)):
         raise ValueError(
@@ -103,6 +119,66 @@ def correlation_hankel(ell, r, k, integrand, hankel_overhead_coefficient=2, kmin
     return output
 
 
+def precompute_M_terms(
+    model_name,
+    covariance_type,
+    term_index,
+    lmax,
+    wavenumber,
+    power_spectrum,
+    additional_parameters_values=None,
+    hankel=True,
+):
+    """Evaluate the coordinate-independent part of each subterm once.
+
+    M(k) depends only on k and the model parameters, and its Hankel transform
+    only on M(k)P(k). Neither depends on the pairs of objects, so both are
+    computed once per covariance instead of once per batch of pairs.
+
+    Args:
+        model_name (str): Model name.
+        covariance_type (str): `"gg"`, `"gv"`, or `"vv"`.
+        term_index (str): Term index of the model.
+        lmax (int): Maximum multipole of the term.
+        wavenumber (ndarray): k samples.
+        power_spectrum (ndarray): P(k) of the term.
+        additional_parameters_values (tuple): Extra parameters for M.
+        hankel (bool): Also compute the FFTLog transform of M(k)P(k).
+
+    Returns:
+        dict: `{(ell, j): (M_evaluated, hankel_table)}`, with `hankel_table`
+        the `(r, xi)` FFTLog output, or None when `hankel` is False.
+    """
+    flip_terms = importlib.import_module(
+        f"flip.covariance.analytical.{model_name}.flip_terms", package=__package__
+    )
+    dictionary_subterms = flip_terms.dictionary_subterms
+    regularize_M_terms = flip_terms.regularize_M_terms
+
+    precomputed_M_terms = {}
+    for ell in range(lmax + 1):
+        number_terms = dictionary_subterms[f"{covariance_type}_{term_index}_{ell}"]
+        for j in range(number_terms):
+            M_ab_i_l_j = getattr(
+                flip_terms, f"M_{covariance_type}_{term_index}_{ell}_{j}"
+            )
+            M_ab_i_l_j_evaluated = regularize_M(
+                M_ab_i_l_j,
+                wavenumber,
+                regularize_M_terms,
+                covariance_type,
+                flip_terms,
+                additional_parameters_values,
+            )
+            hankel_table = None
+            if hankel:
+                hankel_table = PowerToCorrelation(
+                    wavenumber, ell=ell, q=0, complex=False
+                )(M_ab_i_l_j_evaluated * power_spectrum)
+            precomputed_M_terms[(ell, j)] = (M_ab_i_l_j_evaluated, hankel_table)
+    return precomputed_M_terms
+
+
 def coefficient_hankel(
     model_name,
     covariance_type,
@@ -112,6 +188,7 @@ def coefficient_hankel(
     power_spectrum,
     coord,
     additional_parameters_values=None,
+    precomputed_M_terms=None,
     **kwargs,
 ):
     """
@@ -131,47 +208,43 @@ def coefficient_hankel(
         power_spectrum: Calculate the correlation function
         coord: Pass the coordinates of the point where we want to evaluate
         additional_parameters_values: Pass the values of additional parameters to the functions that
+        precomputed_M_terms (dict, optional): Output of `precompute_M_terms`; computed
+            here if None.
         : Define the model name
 
     Returns:
         ndarray: Covariance contribution for term `term_index`.
 
     """
+    if precomputed_M_terms is None:
+        precomputed_M_terms = precompute_M_terms(
+            model_name,
+            covariance_type,
+            term_index,
+            lmax,
+            wavenumber,
+            power_spectrum,
+            additional_parameters_values=additional_parameters_values,
+            hankel=True,
+        )
     flip_terms = importlib.import_module(
         f"flip.covariance.analytical.{model_name}.flip_terms", package=__package__
     )
 
     cov_ab_i = 0
-    flip_terms.set_backend("numpy")
-    dictionary_subterms = flip_terms.dictionary_subterms
-    regularize_M_terms = flip_terms.regularize_M_terms
-
-    for ell in range(lmax + 1):
-        number_terms = dictionary_subterms[f"{covariance_type}_{term_index}_{ell}"]
-        for j in range(number_terms):
-            M_ab_i_l_j = getattr(
-                flip_terms, f"M_{covariance_type}_{term_index}_{ell}_{j}"
-            )
-            M_ab_i_l_j_evaluated = regularize_M(
-                M_ab_i_l_j,
-                wavenumber,
-                regularize_M_terms,
-                covariance_type,
-                flip_terms,
-                additional_parameters_values,
-            )
-
-            N_ab_i_l_j = getattr(
-                flip_terms, f"N_{covariance_type}_{term_index}_{ell}_{j}"
-            )(coord[1], coord[2])
-            hankel_ab_i_l_j = correlation_hankel(
-                ell,
-                coord[0],
-                wavenumber,
-                M_ab_i_l_j_evaluated * power_spectrum,
-                **kwargs,
-            )
-            cov_ab_i += N_ab_i_l_j * hankel_ab_i_l_j
+    for (ell, j), (M_ab_i_l_j_evaluated, hankel_table) in precomputed_M_terms.items():
+        N_ab_i_l_j = getattr(flip_terms, f"N_{covariance_type}_{term_index}_{ell}_{j}")(
+            coord[1], coord[2]
+        )
+        hankel_ab_i_l_j = correlation_hankel(
+            ell,
+            coord[0],
+            wavenumber,
+            M_ab_i_l_j_evaluated * power_spectrum,
+            hankel_table=hankel_table,
+            **kwargs,
+        )
+        cov_ab_i += N_ab_i_l_j * hankel_ab_i_l_j
     return cov_ab_i
 
 
@@ -184,6 +257,7 @@ def coefficient_trapezoid(
     power_spectrum,
     coord,
     additional_parameters_values=None,
+    precomputed_M_terms=None,
     **kwargs,
 ):
     """
@@ -198,47 +272,44 @@ def coefficient_trapezoid(
         power_spectrum: Multiply the integrand
         coord: Pass in the coordinates of the point at which we want to evaluate
         additional_parameters_values: Pass the values of the additional parameters
+        precomputed_M_terms (dict, optional): Output of `precompute_M_terms`; computed
+            here if None.
         : Determine the model to be used
 
     Returns:
         ndarray: Covariance contribution for term `term_index`.
 
     """
-    cov_ab_i = 0
+    if precomputed_M_terms is None:
+        precomputed_M_terms = precompute_M_terms(
+            model_name,
+            covariance_type,
+            term_index,
+            lmax,
+            wavenumber,
+            power_spectrum,
+            additional_parameters_values=additional_parameters_values,
+            hankel=False,
+        )
     flip_terms = importlib.import_module(
         f"flip.covariance.analytical.{model_name}.flip_terms", package=__package__
     )
-    flip_terms.set_backend("numpy")
-    dictionary_subterms = flip_terms.dictionary_subterms
-    regularize_M_terms = flip_terms.regularize_M_terms
 
-    for ell in range(lmax + 1):
-        number_terms = dictionary_subterms[f"{covariance_type}_{term_index}_{ell}"]
-        for j in range(number_terms):
-            M_ab_i_l_j = getattr(
-                flip_terms, f"M_{covariance_type}_{term_index}_{ell}_{j}"
-            )
-            M_ab_i_l_j_evaluated = regularize_M(
-                M_ab_i_l_j,
-                wavenumber,
-                regularize_M_terms,
-                covariance_type,
-                flip_terms,
-                additional_parameters_values,
-            )
-            N_ab_i_l_j = getattr(
-                flip_terms, f"N_{covariance_type}_{term_index}_{ell}_{j}"
-            )(coord[1], coord[2])
-            kr = np.outer(wavenumber, coord[0])
-            integrand = (
-                (-1) ** (ell // 2)
-                * (wavenumber**2 / (2 * np.pi**2))
-                * M_ab_i_l_j_evaluated
-                * power_spectrum
-                * spherical_jn(ell, kr).T
-            )
-            hankel_ab_i_l_j = (-1) ** (ell % 2) * np.trapezoid(integrand, x=wavenumber)
-            cov_ab_i += N_ab_i_l_j * hankel_ab_i_l_j
+    cov_ab_i = 0
+    for (ell, j), (M_ab_i_l_j_evaluated, _) in precomputed_M_terms.items():
+        N_ab_i_l_j = getattr(flip_terms, f"N_{covariance_type}_{term_index}_{ell}_{j}")(
+            coord[1], coord[2]
+        )
+        kr = np.outer(wavenumber, coord[0])
+        integrand = (
+            (-1) ** (ell // 2)
+            * (wavenumber**2 / (2 * np.pi**2))
+            * M_ab_i_l_j_evaluated
+            * power_spectrum
+            * spherical_jn(ell, kr).T
+        )
+        hankel_ab_i_l_j = (-1) ** (ell % 2) * np.trapezoid(integrand, x=wavenumber)
+        cov_ab_i += N_ab_i_l_j * hankel_ab_i_l_j
     return cov_ab_i
 
 
@@ -253,13 +324,11 @@ def regularize_M(
     savgol_polynomial=3,
     lowk_unstable_threshold=0.1,
     lowk_unstable_mean_filtering=10,
-    mpmmath_decimal_precision=50,
 ):
     """Evaluate and optionally regularize M(k) term.
 
     Applies one of the supported regularizations to stabilize numerical
-    behavior (mpmath high-precision, Savitzky–Golay smoothing, or low-k
-    asymptote detection).
+    behavior (Savitzky–Golay smoothing or low-k asymptote detection).
 
     Args:
         M_function (callable): Function returning M(k) given additional parameters.
@@ -272,7 +341,6 @@ def regularize_M(
         savgol_polynomial (int): Polynomial order for Savitzky–Golay.
         lowk_unstable_threshold (float): Threshold for low-k asymptote detection.
         lowk_unstable_mean_filtering (int): Window for mean filtering indices.
-        mpmmath_decimal_precision (int): Decimal precision for mpmath.
 
     Returns:
         ndarray: Evaluated M(k) after regularization.
@@ -284,23 +352,6 @@ def regularize_M(
 
         if regularization_option is None:
             return M_function(*additional_parameters_values)(wavenumber)
-
-        elif regularization_option == "mpmath":
-            import mpmath
-
-            flip_terms.set_backend("mpmath")
-            mpmath.mp.dps = mpmmath_decimal_precision
-            wavenumber_mpmath = wavenumber * mpmath.mpf(1)
-            additional_parameters_values_mpf = tuple(
-                [mpmath.mpf(par) for par in additional_parameters_values]
-            )
-            M_function_evaluated = np.array(
-                np.frompyfunc(M_function(*additional_parameters_values_mpf), 1, 1)(
-                    wavenumber_mpmath
-                ).tolist(),
-                dtype=float,
-            )
-            flip_terms.set_backend("numpy")
 
         elif regularization_option == "savgol":
             M_function_evaluated = M_function(*additional_parameters_values)(wavenumber)
@@ -480,6 +531,16 @@ def compute_coeficient(
         else:
             index_power_spectrum = i
 
+        function_covariance_dict[f"precomputed_M_terms_{index}"] = precompute_M_terms(
+            model_name,
+            covariance_type,
+            index,
+            lmax_list[i],
+            power_spectrum_list[index_power_spectrum][0],
+            power_spectrum_list[index_power_spectrum][1],
+            additional_parameters_values=additional_parameters_values,
+            hankel=hankel,
+        )
         function_covariance_dict[f"func_{index}"] = partial(
             coefficient,
             model_name,
@@ -489,6 +550,9 @@ def compute_coeficient(
             power_spectrum_list[index_power_spectrum][0],
             power_spectrum_list[index_power_spectrum][1],
             additional_parameters_values=additional_parameters_values,
+            precomputed_M_terms=function_covariance_dict[
+                f"precomputed_M_terms_{index}"
+            ],
             kmin=kmin,
         )
     if number_worker == 1:
@@ -527,6 +591,9 @@ def compute_coeficient(
                 power_spectrum_list[index_power_spectrum][1],
                 np.zeros((5, 1)),
                 additional_parameters_values=additional_parameters_values,
+                precomputed_M_terms=function_covariance_dict[
+                    f"precomputed_M_terms_{index}"
+                ],
             )[0]
 
             function_covariance_dict[f"cov_{index}"] = np.insert(
@@ -555,6 +622,8 @@ def compute_cov(
     hankel=True,
     los_definition="bisector",
     kmin=None,
+    backend="numpy",
+    chunk_size=2**21,
 ):
     """
     The compute_cov function computes the covariance matrix for a given model.
@@ -569,6 +638,10 @@ def compute_cov(
         size_batch: Split the computation of the covariance matrix in smaller matrices
         number_worker: Specify the number of cores to be used
         hankel: Choose between the hankel transform or the fourier transform
+        backend (str): `"numpy"` (multiprocessing over `number_worker`) or
+            `"jax"` (jitted chunks of pairs, no multiprocessing; Hankel route
+            only, `kmin` not supported).
+        chunk_size (int): Pairs per jitted call for the `"jax"` backend.
         : Compute the covariance matrix for a given model
 
     Returns:
@@ -579,6 +652,27 @@ def compute_cov(
         log.add(
             f"Model {model_name} not available."
             f"Please choose between: {_avail_models}"
+        )
+    if backend not in _available_backend:
+        raise ValueError(
+            f"Backend {backend} not available. Please choose between: {_available_backend}"
+        )
+    if backend == "jax":
+        if not hankel or kmin is not None:
+            raise NotImplementedError(
+                "The jax backend supports hankel=True and kmin=None only"
+            )
+        from flip.covariance import generator_jax
+
+        return generator_jax.compute_cov_jax(
+            model_name,
+            covariance_type,
+            power_spectrum_list,
+            coordinates_density=coordinates_density,
+            coordinates_velocity=coordinates_velocity,
+            additional_parameters_values=additional_parameters_values,
+            los_definition=los_definition,
+            chunk_size=chunk_size,
         )
 
     parameters = compute_coordinates(
@@ -614,6 +708,8 @@ def generate_covariance(
     hankel=True,
     los_definition="bisector",
     kmin=None,
+    backend="numpy",
+    chunk_size=2**21,
 ):
     """
     The generate_flip function computes the covariance matrix for a given model.
@@ -628,6 +724,8 @@ def generate_covariance(
         size_batch: Split the computation of the covariance matrix into smaller batches
         number_worker: Specify the number of cores to use for computing the covariance matrix
         hankel: Decide whether to use the hankel transform or not
+        backend (str): `"numpy"` or `"jax"`, see `compute_cov`.
+        chunk_size (int): Pairs per jitted call for the `"jax"` backend.
         : Define the number of workers to use for the computation
 
     Returns:
@@ -654,6 +752,8 @@ def generate_covariance(
             hankel=hankel,
             los_definition=los_definition,
             kmin=kmin,
+            backend=backend,
+            chunk_size=chunk_size,
         )
         number_densities = len(coordinates_density[0])
     else:
@@ -672,6 +772,8 @@ def generate_covariance(
             hankel=hankel,
             los_definition=los_definition,
             kmin=kmin,
+            backend=backend,
+            chunk_size=chunk_size,
         )
         number_velocities = len(coordinates_velocity[0])
     else:
@@ -690,6 +792,8 @@ def generate_covariance(
             hankel=hankel,
             los_definition=los_definition,
             kmin=kmin,
+            backend=backend,
+            chunk_size=chunk_size,
         )
 
     return covariance_dict, number_densities, number_velocities

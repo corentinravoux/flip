@@ -1,20 +1,5 @@
-import numpy
-import scipy
-
-
-def set_backend(module):
-    global np, erf
-    if module == "numpy":
-        np = numpy
-        erf = scipy.special.erf
-    elif module == "mpmath":
-        import mpmath
-
-        np = mpmath.mp
-        erf = mpmath.erf
-
-
-set_backend("numpy")
+import numpy as np
+from scipy.special import erf
 
 
 def M_gg_0_0_0():
@@ -24,7 +9,7 @@ def M_gg_0_0_0():
     return func
 
 
-def N_gg_0_0_0(theta, phi):
+def N_gg_0_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -35,7 +20,7 @@ def M_gg_1_0_0():
     return func
 
 
-def N_gg_1_0_0(theta, phi):
+def N_gg_1_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -46,7 +31,7 @@ def M_gg_2_0_0():
     return func
 
 
-def N_gg_2_0_0(theta, phi):
+def N_gg_2_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -57,7 +42,7 @@ def M_gg_3_0_0():
     return func
 
 
-def N_gg_3_0_0(theta, phi):
+def N_gg_3_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -68,7 +53,7 @@ def M_gg_4_0_0():
     return func
 
 
-def N_gg_4_0_0(theta, phi):
+def N_gg_4_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -79,7 +64,7 @@ def M_gg_5_0_0():
     return func
 
 
-def N_gg_5_0_0(theta, phi):
+def N_gg_5_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -90,7 +75,7 @@ def M_gg_6_0_0():
     return func
 
 
-def N_gg_6_0_0(theta, phi):
+def N_gg_6_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -101,7 +86,7 @@ def M_gg_7_0_0():
     return func
 
 
-def N_gg_7_0_0(theta, phi):
+def N_gg_7_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -112,7 +97,7 @@ def M_gg_8_0_0():
     return func
 
 
-def N_gg_8_0_0(theta, phi):
+def N_gg_8_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -123,7 +108,7 @@ def M_gg_9_0_0():
     return func
 
 
-def N_gg_9_0_0(theta, phi):
+def N_gg_9_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -134,8 +119,8 @@ def M_gg_9_2_0():
     return func
 
 
-def N_gg_9_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_9_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_10_0_0():
@@ -145,7 +130,7 @@ def M_gg_10_0_0():
     return func
 
 
-def N_gg_10_0_0(theta, phi):
+def N_gg_10_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -156,8 +141,8 @@ def M_gg_10_2_0():
     return func
 
 
-def N_gg_10_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_10_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_11_0_0():
@@ -167,7 +152,7 @@ def M_gg_11_0_0():
     return func
 
 
-def N_gg_11_0_0(theta, phi):
+def N_gg_11_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -178,8 +163,8 @@ def M_gg_11_2_0():
     return func
 
 
-def N_gg_11_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_11_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_12_0_0():
@@ -189,7 +174,7 @@ def M_gg_12_0_0():
     return func
 
 
-def N_gg_12_0_0(theta, phi):
+def N_gg_12_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -200,8 +185,8 @@ def M_gg_12_2_0():
     return func
 
 
-def N_gg_12_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_12_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_13_0_0():
@@ -211,7 +196,7 @@ def M_gg_13_0_0():
     return func
 
 
-def N_gg_13_0_0(theta, phi):
+def N_gg_13_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -222,8 +207,8 @@ def M_gg_13_2_0():
     return func
 
 
-def N_gg_13_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_13_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_14_0_0():
@@ -233,7 +218,7 @@ def M_gg_14_0_0():
     return func
 
 
-def N_gg_14_0_0(theta, phi):
+def N_gg_14_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -244,8 +229,8 @@ def M_gg_14_2_0():
     return func
 
 
-def N_gg_14_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_14_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_15_0_0():
@@ -255,7 +240,7 @@ def M_gg_15_0_0():
     return func
 
 
-def N_gg_15_0_0(theta, phi):
+def N_gg_15_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -266,8 +251,8 @@ def M_gg_15_2_0():
     return func
 
 
-def N_gg_15_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_15_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_16_0_0():
@@ -277,7 +262,7 @@ def M_gg_16_0_0():
     return func
 
 
-def N_gg_16_0_0(theta, phi):
+def N_gg_16_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -288,8 +273,8 @@ def M_gg_16_2_0():
     return func
 
 
-def N_gg_16_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_16_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_17_0_0():
@@ -299,7 +284,7 @@ def M_gg_17_0_0():
     return func
 
 
-def N_gg_17_0_0(theta, phi):
+def N_gg_17_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -310,8 +295,8 @@ def M_gg_17_2_0():
     return func
 
 
-def N_gg_17_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_17_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_18_0_0():
@@ -321,7 +306,7 @@ def M_gg_18_0_0():
     return func
 
 
-def N_gg_18_0_0(theta, phi):
+def N_gg_18_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -332,8 +317,8 @@ def M_gg_18_2_0():
     return func
 
 
-def N_gg_18_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_18_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_19_0_0():
@@ -343,7 +328,7 @@ def M_gg_19_0_0():
     return func
 
 
-def N_gg_19_0_0(theta, phi):
+def N_gg_19_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -354,8 +339,8 @@ def M_gg_19_2_0():
     return func
 
 
-def N_gg_19_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_19_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_20_0_0():
@@ -365,7 +350,7 @@ def M_gg_20_0_0():
     return func
 
 
-def N_gg_20_0_0(theta, phi):
+def N_gg_20_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -376,8 +361,8 @@ def M_gg_20_2_0():
     return func
 
 
-def N_gg_20_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_20_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_20_4_0():
@@ -387,8 +372,8 @@ def M_gg_20_4_0():
     return func
 
 
-def N_gg_20_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_20_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_21_0_0():
@@ -398,7 +383,7 @@ def M_gg_21_0_0():
     return func
 
 
-def N_gg_21_0_0(theta, phi):
+def N_gg_21_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -409,8 +394,8 @@ def M_gg_21_2_0():
     return func
 
 
-def N_gg_21_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_21_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_22_0_0():
@@ -420,7 +405,7 @@ def M_gg_22_0_0():
     return func
 
 
-def N_gg_22_0_0(theta, phi):
+def N_gg_22_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -431,8 +416,8 @@ def M_gg_22_2_0():
     return func
 
 
-def N_gg_22_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_22_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_22_4_0():
@@ -442,8 +427,8 @@ def M_gg_22_4_0():
     return func
 
 
-def N_gg_22_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_22_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_23_0_0():
@@ -453,7 +438,7 @@ def M_gg_23_0_0():
     return func
 
 
-def N_gg_23_0_0(theta, phi):
+def N_gg_23_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -464,8 +449,8 @@ def M_gg_23_2_0():
     return func
 
 
-def N_gg_23_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_23_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_24_0_0():
@@ -475,7 +460,7 @@ def M_gg_24_0_0():
     return func
 
 
-def N_gg_24_0_0(theta, phi):
+def N_gg_24_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -486,8 +471,8 @@ def M_gg_24_2_0():
     return func
 
 
-def N_gg_24_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_24_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_25_0_0():
@@ -497,7 +482,7 @@ def M_gg_25_0_0():
     return func
 
 
-def N_gg_25_0_0(theta, phi):
+def N_gg_25_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -508,8 +493,8 @@ def M_gg_25_2_0():
     return func
 
 
-def N_gg_25_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_25_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_26_0_0():
@@ -519,7 +504,7 @@ def M_gg_26_0_0():
     return func
 
 
-def N_gg_26_0_0(theta, phi):
+def N_gg_26_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -530,8 +515,8 @@ def M_gg_26_2_0():
     return func
 
 
-def N_gg_26_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_26_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_27_0_0():
@@ -541,7 +526,7 @@ def M_gg_27_0_0():
     return func
 
 
-def N_gg_27_0_0(theta, phi):
+def N_gg_27_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -552,8 +537,8 @@ def M_gg_27_2_0():
     return func
 
 
-def N_gg_27_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_27_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_28_0_0():
@@ -563,7 +548,7 @@ def M_gg_28_0_0():
     return func
 
 
-def N_gg_28_0_0(theta, phi):
+def N_gg_28_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -574,8 +559,8 @@ def M_gg_28_2_0():
     return func
 
 
-def N_gg_28_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_28_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_29_0_0():
@@ -585,7 +570,7 @@ def M_gg_29_0_0():
     return func
 
 
-def N_gg_29_0_0(theta, phi):
+def N_gg_29_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -596,8 +581,8 @@ def M_gg_29_2_0():
     return func
 
 
-def N_gg_29_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_29_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_30_0_0():
@@ -607,7 +592,7 @@ def M_gg_30_0_0():
     return func
 
 
-def N_gg_30_0_0(theta, phi):
+def N_gg_30_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -618,8 +603,8 @@ def M_gg_30_2_0():
     return func
 
 
-def N_gg_30_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_30_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_31_0_0():
@@ -629,7 +614,7 @@ def M_gg_31_0_0():
     return func
 
 
-def N_gg_31_0_0(theta, phi):
+def N_gg_31_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -640,8 +625,8 @@ def M_gg_31_2_0():
     return func
 
 
-def N_gg_31_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_31_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_32_0_0():
@@ -651,7 +636,7 @@ def M_gg_32_0_0():
     return func
 
 
-def N_gg_32_0_0(theta, phi):
+def N_gg_32_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -662,8 +647,8 @@ def M_gg_32_2_0():
     return func
 
 
-def N_gg_32_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_32_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_33_0_0():
@@ -673,7 +658,7 @@ def M_gg_33_0_0():
     return func
 
 
-def N_gg_33_0_0(theta, phi):
+def N_gg_33_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -684,8 +669,8 @@ def M_gg_33_2_0():
     return func
 
 
-def N_gg_33_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_33_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_34_0_0():
@@ -695,7 +680,7 @@ def M_gg_34_0_0():
     return func
 
 
-def N_gg_34_0_0(theta, phi):
+def N_gg_34_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -706,8 +691,8 @@ def M_gg_34_2_0():
     return func
 
 
-def N_gg_34_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_34_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_34_4_0():
@@ -717,8 +702,8 @@ def M_gg_34_4_0():
     return func
 
 
-def N_gg_34_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_34_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_35_0_0():
@@ -728,7 +713,7 @@ def M_gg_35_0_0():
     return func
 
 
-def N_gg_35_0_0(theta, phi):
+def N_gg_35_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -739,8 +724,8 @@ def M_gg_35_2_0():
     return func
 
 
-def N_gg_35_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_35_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_35_4_0():
@@ -750,8 +735,8 @@ def M_gg_35_4_0():
     return func
 
 
-def N_gg_35_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_35_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_36_0_0():
@@ -761,7 +746,7 @@ def M_gg_36_0_0():
     return func
 
 
-def N_gg_36_0_0(theta, phi):
+def N_gg_36_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -772,8 +757,8 @@ def M_gg_36_2_0():
     return func
 
 
-def N_gg_36_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_36_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_36_4_0():
@@ -783,8 +768,8 @@ def M_gg_36_4_0():
     return func
 
 
-def N_gg_36_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_36_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_37_0_0():
@@ -794,7 +779,7 @@ def M_gg_37_0_0():
     return func
 
 
-def N_gg_37_0_0(theta, phi):
+def N_gg_37_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -805,8 +790,8 @@ def M_gg_37_2_0():
     return func
 
 
-def N_gg_37_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_37_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_37_4_0():
@@ -816,8 +801,8 @@ def M_gg_37_4_0():
     return func
 
 
-def N_gg_37_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_37_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_38_0_0():
@@ -827,7 +812,7 @@ def M_gg_38_0_0():
     return func
 
 
-def N_gg_38_0_0(theta, phi):
+def N_gg_38_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -838,8 +823,8 @@ def M_gg_38_2_0():
     return func
 
 
-def N_gg_38_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_38_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_38_4_0():
@@ -849,8 +834,8 @@ def M_gg_38_4_0():
     return func
 
 
-def N_gg_38_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_38_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_39_0_0():
@@ -860,7 +845,7 @@ def M_gg_39_0_0():
     return func
 
 
-def N_gg_39_0_0(theta, phi):
+def N_gg_39_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -871,8 +856,8 @@ def M_gg_39_2_0():
     return func
 
 
-def N_gg_39_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_39_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_40_0_0():
@@ -882,7 +867,7 @@ def M_gg_40_0_0():
     return func
 
 
-def N_gg_40_0_0(theta, phi):
+def N_gg_40_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -893,8 +878,8 @@ def M_gg_40_2_0():
     return func
 
 
-def N_gg_40_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_40_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_40_4_0():
@@ -904,8 +889,8 @@ def M_gg_40_4_0():
     return func
 
 
-def N_gg_40_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_40_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_41_0_0():
@@ -915,7 +900,7 @@ def M_gg_41_0_0():
     return func
 
 
-def N_gg_41_0_0(theta, phi):
+def N_gg_41_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -926,8 +911,8 @@ def M_gg_41_2_0():
     return func
 
 
-def N_gg_41_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_41_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_41_4_0():
@@ -937,8 +922,8 @@ def M_gg_41_4_0():
     return func
 
 
-def N_gg_41_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_41_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_42_0_0():
@@ -948,7 +933,7 @@ def M_gg_42_0_0():
     return func
 
 
-def N_gg_42_0_0(theta, phi):
+def N_gg_42_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -959,8 +944,8 @@ def M_gg_42_2_0():
     return func
 
 
-def N_gg_42_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_42_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_42_4_0():
@@ -970,8 +955,8 @@ def M_gg_42_4_0():
     return func
 
 
-def N_gg_42_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_42_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_43_0_0():
@@ -981,7 +966,7 @@ def M_gg_43_0_0():
     return func
 
 
-def N_gg_43_0_0(theta, phi):
+def N_gg_43_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -992,8 +977,8 @@ def M_gg_43_2_0():
     return func
 
 
-def N_gg_43_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_43_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_43_4_0():
@@ -1003,8 +988,8 @@ def M_gg_43_4_0():
     return func
 
 
-def N_gg_43_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_43_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_44_0_0():
@@ -1014,7 +999,7 @@ def M_gg_44_0_0():
     return func
 
 
-def N_gg_44_0_0(theta, phi):
+def N_gg_44_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1025,8 +1010,8 @@ def M_gg_44_2_0():
     return func
 
 
-def N_gg_44_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_44_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_44_4_0():
@@ -1036,8 +1021,8 @@ def M_gg_44_4_0():
     return func
 
 
-def N_gg_44_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_44_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_45_0_0():
@@ -1047,7 +1032,7 @@ def M_gg_45_0_0():
     return func
 
 
-def N_gg_45_0_0(theta, phi):
+def N_gg_45_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1058,8 +1043,8 @@ def M_gg_45_2_0():
     return func
 
 
-def N_gg_45_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_45_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_45_4_0():
@@ -1069,8 +1054,8 @@ def M_gg_45_4_0():
     return func
 
 
-def N_gg_45_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_45_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_46_0_0():
@@ -1080,7 +1065,7 @@ def M_gg_46_0_0():
     return func
 
 
-def N_gg_46_0_0(theta, phi):
+def N_gg_46_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1091,8 +1076,8 @@ def M_gg_46_2_0():
     return func
 
 
-def N_gg_46_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_46_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_46_4_0():
@@ -1102,8 +1087,8 @@ def M_gg_46_4_0():
     return func
 
 
-def N_gg_46_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_46_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_47_0_0():
@@ -1113,7 +1098,7 @@ def M_gg_47_0_0():
     return func
 
 
-def N_gg_47_0_0(theta, phi):
+def N_gg_47_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1124,8 +1109,8 @@ def M_gg_47_2_0():
     return func
 
 
-def N_gg_47_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_47_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_47_4_0():
@@ -1135,8 +1120,8 @@ def M_gg_47_4_0():
     return func
 
 
-def N_gg_47_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_47_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_48_0_0():
@@ -1146,7 +1131,7 @@ def M_gg_48_0_0():
     return func
 
 
-def N_gg_48_0_0(theta, phi):
+def N_gg_48_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1157,8 +1142,8 @@ def M_gg_48_2_0():
     return func
 
 
-def N_gg_48_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_48_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_48_4_0():
@@ -1168,8 +1153,8 @@ def M_gg_48_4_0():
     return func
 
 
-def N_gg_48_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_48_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_49_0_0():
@@ -1179,7 +1164,7 @@ def M_gg_49_0_0():
     return func
 
 
-def N_gg_49_0_0(theta, phi):
+def N_gg_49_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1190,8 +1175,8 @@ def M_gg_49_2_0():
     return func
 
 
-def N_gg_49_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_49_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_49_4_0():
@@ -1201,8 +1186,8 @@ def M_gg_49_4_0():
     return func
 
 
-def N_gg_49_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_49_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_50_0_0():
@@ -1212,7 +1197,7 @@ def M_gg_50_0_0():
     return func
 
 
-def N_gg_50_0_0(theta, phi):
+def N_gg_50_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1223,8 +1208,8 @@ def M_gg_50_2_0():
     return func
 
 
-def N_gg_50_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_50_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_50_4_0():
@@ -1234,8 +1219,8 @@ def M_gg_50_4_0():
     return func
 
 
-def N_gg_50_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_50_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_51_0_0():
@@ -1245,7 +1230,7 @@ def M_gg_51_0_0():
     return func
 
 
-def N_gg_51_0_0(theta, phi):
+def N_gg_51_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1256,8 +1241,8 @@ def M_gg_51_2_0():
     return func
 
 
-def N_gg_51_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_51_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_51_4_0():
@@ -1267,8 +1252,8 @@ def M_gg_51_4_0():
     return func
 
 
-def N_gg_51_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_51_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_52_0_0():
@@ -1278,7 +1263,7 @@ def M_gg_52_0_0():
     return func
 
 
-def N_gg_52_0_0(theta, phi):
+def N_gg_52_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1289,8 +1274,8 @@ def M_gg_52_2_0():
     return func
 
 
-def N_gg_52_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_52_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_52_4_0():
@@ -1300,8 +1285,8 @@ def M_gg_52_4_0():
     return func
 
 
-def N_gg_52_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_52_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_53_0_0():
@@ -1311,7 +1296,7 @@ def M_gg_53_0_0():
     return func
 
 
-def N_gg_53_0_0(theta, phi):
+def N_gg_53_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1322,8 +1307,8 @@ def M_gg_53_2_0():
     return func
 
 
-def N_gg_53_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_53_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_53_4_0():
@@ -1333,8 +1318,8 @@ def M_gg_53_4_0():
     return func
 
 
-def N_gg_53_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_53_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_54_0_0():
@@ -1344,7 +1329,7 @@ def M_gg_54_0_0():
     return func
 
 
-def N_gg_54_0_0(theta, phi):
+def N_gg_54_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1355,8 +1340,8 @@ def M_gg_54_2_0():
     return func
 
 
-def N_gg_54_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_54_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_54_4_0():
@@ -1366,8 +1351,8 @@ def M_gg_54_4_0():
     return func
 
 
-def N_gg_54_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_54_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_54_6_0():
@@ -1377,11 +1362,11 @@ def M_gg_54_6_0():
     return func
 
 
-def N_gg_54_6_0(theta, phi):
+def N_gg_54_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -1393,7 +1378,7 @@ def M_gg_55_0_0():
     return func
 
 
-def N_gg_55_0_0(theta, phi):
+def N_gg_55_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1404,8 +1389,8 @@ def M_gg_55_2_0():
     return func
 
 
-def N_gg_55_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_55_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_55_4_0():
@@ -1415,8 +1400,8 @@ def M_gg_55_4_0():
     return func
 
 
-def N_gg_55_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_55_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_56_0_0():
@@ -1426,7 +1411,7 @@ def M_gg_56_0_0():
     return func
 
 
-def N_gg_56_0_0(theta, phi):
+def N_gg_56_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1437,8 +1422,8 @@ def M_gg_56_2_0():
     return func
 
 
-def N_gg_56_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_56_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_56_4_0():
@@ -1448,8 +1433,8 @@ def M_gg_56_4_0():
     return func
 
 
-def N_gg_56_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_56_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_56_6_0():
@@ -1459,11 +1444,11 @@ def M_gg_56_6_0():
     return func
 
 
-def N_gg_56_6_0(theta, phi):
+def N_gg_56_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -1475,7 +1460,7 @@ def M_gg_57_0_0():
     return func
 
 
-def N_gg_57_0_0(theta, phi):
+def N_gg_57_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1486,8 +1471,8 @@ def M_gg_57_2_0():
     return func
 
 
-def N_gg_57_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_57_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_57_4_0():
@@ -1497,8 +1482,8 @@ def M_gg_57_4_0():
     return func
 
 
-def N_gg_57_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_57_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_58_0_0():
@@ -1508,7 +1493,7 @@ def M_gg_58_0_0():
     return func
 
 
-def N_gg_58_0_0(theta, phi):
+def N_gg_58_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1519,8 +1504,8 @@ def M_gg_58_2_0():
     return func
 
 
-def N_gg_58_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_58_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_58_4_0():
@@ -1530,8 +1515,8 @@ def M_gg_58_4_0():
     return func
 
 
-def N_gg_58_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_58_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_59_0_0():
@@ -1541,7 +1526,7 @@ def M_gg_59_0_0():
     return func
 
 
-def N_gg_59_0_0(theta, phi):
+def N_gg_59_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1552,8 +1537,8 @@ def M_gg_59_2_0():
     return func
 
 
-def N_gg_59_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_59_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_59_4_0():
@@ -1563,8 +1548,8 @@ def M_gg_59_4_0():
     return func
 
 
-def N_gg_59_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_59_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_60_0_0():
@@ -1574,7 +1559,7 @@ def M_gg_60_0_0():
     return func
 
 
-def N_gg_60_0_0(theta, phi):
+def N_gg_60_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1585,8 +1570,8 @@ def M_gg_60_2_0():
     return func
 
 
-def N_gg_60_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_60_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_60_4_0():
@@ -1596,8 +1581,8 @@ def M_gg_60_4_0():
     return func
 
 
-def N_gg_60_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_60_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_61_0_0():
@@ -1607,7 +1592,7 @@ def M_gg_61_0_0():
     return func
 
 
-def N_gg_61_0_0(theta, phi):
+def N_gg_61_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1618,8 +1603,8 @@ def M_gg_61_2_0():
     return func
 
 
-def N_gg_61_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_61_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_61_4_0():
@@ -1629,8 +1614,8 @@ def M_gg_61_4_0():
     return func
 
 
-def N_gg_61_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_61_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_62_0_0():
@@ -1640,7 +1625,7 @@ def M_gg_62_0_0():
     return func
 
 
-def N_gg_62_0_0(theta, phi):
+def N_gg_62_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1651,8 +1636,8 @@ def M_gg_62_2_0():
     return func
 
 
-def N_gg_62_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_62_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_62_4_0():
@@ -1662,8 +1647,8 @@ def M_gg_62_4_0():
     return func
 
 
-def N_gg_62_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_62_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_63_0_0():
@@ -1673,7 +1658,7 @@ def M_gg_63_0_0():
     return func
 
 
-def N_gg_63_0_0(theta, phi):
+def N_gg_63_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1684,8 +1669,8 @@ def M_gg_63_2_0():
     return func
 
 
-def N_gg_63_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_63_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_63_4_0():
@@ -1695,8 +1680,8 @@ def M_gg_63_4_0():
     return func
 
 
-def N_gg_63_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_63_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_64_0_0():
@@ -1706,7 +1691,7 @@ def M_gg_64_0_0():
     return func
 
 
-def N_gg_64_0_0(theta, phi):
+def N_gg_64_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1717,8 +1702,8 @@ def M_gg_64_2_0():
     return func
 
 
-def N_gg_64_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_64_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_64_4_0():
@@ -1728,8 +1713,8 @@ def M_gg_64_4_0():
     return func
 
 
-def N_gg_64_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_64_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_65_0_0():
@@ -1739,7 +1724,7 @@ def M_gg_65_0_0():
     return func
 
 
-def N_gg_65_0_0(theta, phi):
+def N_gg_65_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1750,8 +1735,8 @@ def M_gg_65_2_0():
     return func
 
 
-def N_gg_65_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_65_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_65_4_0():
@@ -1761,8 +1746,8 @@ def M_gg_65_4_0():
     return func
 
 
-def N_gg_65_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_65_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_66_0_0():
@@ -1772,7 +1757,7 @@ def M_gg_66_0_0():
     return func
 
 
-def N_gg_66_0_0(theta, phi):
+def N_gg_66_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1783,8 +1768,8 @@ def M_gg_66_2_0():
     return func
 
 
-def N_gg_66_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_66_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_66_4_0():
@@ -1794,8 +1779,8 @@ def M_gg_66_4_0():
     return func
 
 
-def N_gg_66_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_66_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_67_0_0():
@@ -1805,7 +1790,7 @@ def M_gg_67_0_0():
     return func
 
 
-def N_gg_67_0_0(theta, phi):
+def N_gg_67_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1816,8 +1801,8 @@ def M_gg_67_2_0():
     return func
 
 
-def N_gg_67_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_67_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_67_4_0():
@@ -1827,8 +1812,8 @@ def M_gg_67_4_0():
     return func
 
 
-def N_gg_67_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_67_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_68_0_0():
@@ -1838,7 +1823,7 @@ def M_gg_68_0_0():
     return func
 
 
-def N_gg_68_0_0(theta, phi):
+def N_gg_68_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1849,8 +1834,8 @@ def M_gg_68_2_0():
     return func
 
 
-def N_gg_68_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_68_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_68_4_0():
@@ -1860,8 +1845,8 @@ def M_gg_68_4_0():
     return func
 
 
-def N_gg_68_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_68_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_69_0_0():
@@ -1871,7 +1856,7 @@ def M_gg_69_0_0():
     return func
 
 
-def N_gg_69_0_0(theta, phi):
+def N_gg_69_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1882,8 +1867,8 @@ def M_gg_69_2_0():
     return func
 
 
-def N_gg_69_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_69_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_69_4_0():
@@ -1893,8 +1878,8 @@ def M_gg_69_4_0():
     return func
 
 
-def N_gg_69_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_69_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_70_0_0():
@@ -1904,7 +1889,7 @@ def M_gg_70_0_0():
     return func
 
 
-def N_gg_70_0_0(theta, phi):
+def N_gg_70_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1915,8 +1900,8 @@ def M_gg_70_2_0():
     return func
 
 
-def N_gg_70_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_70_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_70_4_0():
@@ -1926,8 +1911,8 @@ def M_gg_70_4_0():
     return func
 
 
-def N_gg_70_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_70_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_71_0_0():
@@ -1937,7 +1922,7 @@ def M_gg_71_0_0():
     return func
 
 
-def N_gg_71_0_0(theta, phi):
+def N_gg_71_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1948,8 +1933,8 @@ def M_gg_71_2_0():
     return func
 
 
-def N_gg_71_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_71_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_71_4_0():
@@ -1959,8 +1944,8 @@ def M_gg_71_4_0():
     return func
 
 
-def N_gg_71_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_71_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_72_0_0():
@@ -1970,7 +1955,7 @@ def M_gg_72_0_0():
     return func
 
 
-def N_gg_72_0_0(theta, phi):
+def N_gg_72_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -1981,8 +1966,8 @@ def M_gg_72_2_0():
     return func
 
 
-def N_gg_72_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_72_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_72_4_0():
@@ -1992,8 +1977,8 @@ def M_gg_72_4_0():
     return func
 
 
-def N_gg_72_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_72_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_73_0_0():
@@ -2003,7 +1988,7 @@ def M_gg_73_0_0():
     return func
 
 
-def N_gg_73_0_0(theta, phi):
+def N_gg_73_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2014,8 +1999,8 @@ def M_gg_73_2_0():
     return func
 
 
-def N_gg_73_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_73_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_73_4_0():
@@ -2025,8 +2010,8 @@ def M_gg_73_4_0():
     return func
 
 
-def N_gg_73_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_73_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_74_0_0():
@@ -2036,7 +2021,7 @@ def M_gg_74_0_0():
     return func
 
 
-def N_gg_74_0_0(theta, phi):
+def N_gg_74_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2047,8 +2032,8 @@ def M_gg_74_2_0():
     return func
 
 
-def N_gg_74_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_74_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_74_4_0():
@@ -2058,8 +2043,8 @@ def M_gg_74_4_0():
     return func
 
 
-def N_gg_74_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_74_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_75_0_0():
@@ -2069,7 +2054,7 @@ def M_gg_75_0_0():
     return func
 
 
-def N_gg_75_0_0(theta, phi):
+def N_gg_75_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2080,8 +2065,8 @@ def M_gg_75_2_0():
     return func
 
 
-def N_gg_75_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_75_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_75_4_0():
@@ -2091,8 +2076,8 @@ def M_gg_75_4_0():
     return func
 
 
-def N_gg_75_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_75_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_76_0_0():
@@ -2102,7 +2087,7 @@ def M_gg_76_0_0():
     return func
 
 
-def N_gg_76_0_0(theta, phi):
+def N_gg_76_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2113,8 +2098,8 @@ def M_gg_76_2_0():
     return func
 
 
-def N_gg_76_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_76_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_76_4_0():
@@ -2124,8 +2109,8 @@ def M_gg_76_4_0():
     return func
 
 
-def N_gg_76_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_76_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_76_6_0():
@@ -2135,11 +2120,11 @@ def M_gg_76_6_0():
     return func
 
 
-def N_gg_76_6_0(theta, phi):
+def N_gg_76_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2151,7 +2136,7 @@ def M_gg_77_0_0():
     return func
 
 
-def N_gg_77_0_0(theta, phi):
+def N_gg_77_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2162,8 +2147,8 @@ def M_gg_77_2_0():
     return func
 
 
-def N_gg_77_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_77_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_77_4_0():
@@ -2173,8 +2158,8 @@ def M_gg_77_4_0():
     return func
 
 
-def N_gg_77_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_77_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_78_0_0():
@@ -2184,7 +2169,7 @@ def M_gg_78_0_0():
     return func
 
 
-def N_gg_78_0_0(theta, phi):
+def N_gg_78_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2195,8 +2180,8 @@ def M_gg_78_2_0():
     return func
 
 
-def N_gg_78_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_78_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_78_4_0():
@@ -2206,8 +2191,8 @@ def M_gg_78_4_0():
     return func
 
 
-def N_gg_78_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_78_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_78_6_0():
@@ -2217,11 +2202,11 @@ def M_gg_78_6_0():
     return func
 
 
-def N_gg_78_6_0(theta, phi):
+def N_gg_78_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2233,7 +2218,7 @@ def M_gg_79_0_0():
     return func
 
 
-def N_gg_79_0_0(theta, phi):
+def N_gg_79_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2244,8 +2229,8 @@ def M_gg_79_2_0():
     return func
 
 
-def N_gg_79_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_79_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_79_4_0():
@@ -2255,8 +2240,8 @@ def M_gg_79_4_0():
     return func
 
 
-def N_gg_79_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_79_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_80_0_0():
@@ -2266,7 +2251,7 @@ def M_gg_80_0_0():
     return func
 
 
-def N_gg_80_0_0(theta, phi):
+def N_gg_80_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2277,8 +2262,8 @@ def M_gg_80_2_0():
     return func
 
 
-def N_gg_80_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_80_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_80_4_0():
@@ -2288,8 +2273,8 @@ def M_gg_80_4_0():
     return func
 
 
-def N_gg_80_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_80_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_80_6_0():
@@ -2299,11 +2284,11 @@ def M_gg_80_6_0():
     return func
 
 
-def N_gg_80_6_0(theta, phi):
+def N_gg_80_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2315,7 +2300,7 @@ def M_gg_81_0_0():
     return func
 
 
-def N_gg_81_0_0(theta, phi):
+def N_gg_81_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2326,8 +2311,8 @@ def M_gg_81_2_0():
     return func
 
 
-def N_gg_81_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_81_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_81_4_0():
@@ -2337,8 +2322,8 @@ def M_gg_81_4_0():
     return func
 
 
-def N_gg_81_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_81_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_82_0_0():
@@ -2348,7 +2333,7 @@ def M_gg_82_0_0():
     return func
 
 
-def N_gg_82_0_0(theta, phi):
+def N_gg_82_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2359,8 +2344,8 @@ def M_gg_82_2_0():
     return func
 
 
-def N_gg_82_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_82_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_82_4_0():
@@ -2370,8 +2355,8 @@ def M_gg_82_4_0():
     return func
 
 
-def N_gg_82_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_82_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_83_0_0():
@@ -2381,7 +2366,7 @@ def M_gg_83_0_0():
     return func
 
 
-def N_gg_83_0_0(theta, phi):
+def N_gg_83_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2392,8 +2377,8 @@ def M_gg_83_2_0():
     return func
 
 
-def N_gg_83_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_83_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_83_4_0():
@@ -2403,8 +2388,8 @@ def M_gg_83_4_0():
     return func
 
 
-def N_gg_83_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_83_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_84_0_0():
@@ -2414,7 +2399,7 @@ def M_gg_84_0_0():
     return func
 
 
-def N_gg_84_0_0(theta, phi):
+def N_gg_84_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2425,8 +2410,8 @@ def M_gg_84_2_0():
     return func
 
 
-def N_gg_84_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_84_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_84_4_0():
@@ -2436,8 +2421,8 @@ def M_gg_84_4_0():
     return func
 
 
-def N_gg_84_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_84_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_85_0_0():
@@ -2447,7 +2432,7 @@ def M_gg_85_0_0():
     return func
 
 
-def N_gg_85_0_0(theta, phi):
+def N_gg_85_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2458,8 +2443,8 @@ def M_gg_85_2_0():
     return func
 
 
-def N_gg_85_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_85_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_85_4_0():
@@ -2469,8 +2454,8 @@ def M_gg_85_4_0():
     return func
 
 
-def N_gg_85_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_85_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_86_0_0():
@@ -2480,7 +2465,7 @@ def M_gg_86_0_0():
     return func
 
 
-def N_gg_86_0_0(theta, phi):
+def N_gg_86_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2491,8 +2476,8 @@ def M_gg_86_2_0():
     return func
 
 
-def N_gg_86_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_86_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_86_4_0():
@@ -2502,8 +2487,8 @@ def M_gg_86_4_0():
     return func
 
 
-def N_gg_86_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_86_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_87_0_0():
@@ -2513,7 +2498,7 @@ def M_gg_87_0_0():
     return func
 
 
-def N_gg_87_0_0(theta, phi):
+def N_gg_87_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2524,8 +2509,8 @@ def M_gg_87_2_0():
     return func
 
 
-def N_gg_87_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_87_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_87_4_0():
@@ -2535,8 +2520,8 @@ def M_gg_87_4_0():
     return func
 
 
-def N_gg_87_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_87_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_88_0_0():
@@ -2546,7 +2531,7 @@ def M_gg_88_0_0():
     return func
 
 
-def N_gg_88_0_0(theta, phi):
+def N_gg_88_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2557,8 +2542,8 @@ def M_gg_88_2_0():
     return func
 
 
-def N_gg_88_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_88_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_88_4_0():
@@ -2568,8 +2553,8 @@ def M_gg_88_4_0():
     return func
 
 
-def N_gg_88_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_88_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_89_0_0():
@@ -2579,7 +2564,7 @@ def M_gg_89_0_0():
     return func
 
 
-def N_gg_89_0_0(theta, phi):
+def N_gg_89_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2590,8 +2575,8 @@ def M_gg_89_2_0():
     return func
 
 
-def N_gg_89_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_89_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_89_4_0():
@@ -2601,8 +2586,8 @@ def M_gg_89_4_0():
     return func
 
 
-def N_gg_89_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_89_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_90_0_0():
@@ -2612,7 +2597,7 @@ def M_gg_90_0_0():
     return func
 
 
-def N_gg_90_0_0(theta, phi):
+def N_gg_90_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2623,8 +2608,8 @@ def M_gg_90_2_0():
     return func
 
 
-def N_gg_90_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_90_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_90_4_0():
@@ -2634,8 +2619,8 @@ def M_gg_90_4_0():
     return func
 
 
-def N_gg_90_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_90_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_91_0_0():
@@ -2645,7 +2630,7 @@ def M_gg_91_0_0():
     return func
 
 
-def N_gg_91_0_0(theta, phi):
+def N_gg_91_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2656,8 +2641,8 @@ def M_gg_91_2_0():
     return func
 
 
-def N_gg_91_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_91_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_91_4_0():
@@ -2667,8 +2652,8 @@ def M_gg_91_4_0():
     return func
 
 
-def N_gg_91_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_91_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_92_0_0():
@@ -2678,7 +2663,7 @@ def M_gg_92_0_0():
     return func
 
 
-def N_gg_92_0_0(theta, phi):
+def N_gg_92_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2689,8 +2674,8 @@ def M_gg_92_2_0():
     return func
 
 
-def N_gg_92_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_92_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_92_4_0():
@@ -2700,8 +2685,8 @@ def M_gg_92_4_0():
     return func
 
 
-def N_gg_92_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_92_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_93_0_0():
@@ -2711,7 +2696,7 @@ def M_gg_93_0_0():
     return func
 
 
-def N_gg_93_0_0(theta, phi):
+def N_gg_93_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2722,8 +2707,8 @@ def M_gg_93_2_0():
     return func
 
 
-def N_gg_93_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_93_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_93_4_0():
@@ -2733,8 +2718,8 @@ def M_gg_93_4_0():
     return func
 
 
-def N_gg_93_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_93_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_93_6_0():
@@ -2744,11 +2729,11 @@ def M_gg_93_6_0():
     return func
 
 
-def N_gg_93_6_0(theta, phi):
+def N_gg_93_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2760,7 +2745,7 @@ def M_gg_94_0_0():
     return func
 
 
-def N_gg_94_0_0(theta, phi):
+def N_gg_94_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2771,8 +2756,8 @@ def M_gg_94_2_0():
     return func
 
 
-def N_gg_94_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_94_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_94_4_0():
@@ -2782,8 +2767,8 @@ def M_gg_94_4_0():
     return func
 
 
-def N_gg_94_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_94_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_94_6_0():
@@ -2793,11 +2778,11 @@ def M_gg_94_6_0():
     return func
 
 
-def N_gg_94_6_0(theta, phi):
+def N_gg_94_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2809,7 +2794,7 @@ def M_gg_95_0_0():
     return func
 
 
-def N_gg_95_0_0(theta, phi):
+def N_gg_95_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2820,8 +2805,8 @@ def M_gg_95_2_0():
     return func
 
 
-def N_gg_95_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_95_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_95_4_0():
@@ -2831,8 +2816,8 @@ def M_gg_95_4_0():
     return func
 
 
-def N_gg_95_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_95_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_95_6_0():
@@ -2842,11 +2827,11 @@ def M_gg_95_6_0():
     return func
 
 
-def N_gg_95_6_0(theta, phi):
+def N_gg_95_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2858,7 +2843,7 @@ def M_gg_96_0_0():
     return func
 
 
-def N_gg_96_0_0(theta, phi):
+def N_gg_96_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2869,8 +2854,8 @@ def M_gg_96_2_0():
     return func
 
 
-def N_gg_96_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_96_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_96_4_0():
@@ -2880,8 +2865,8 @@ def M_gg_96_4_0():
     return func
 
 
-def N_gg_96_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_96_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_96_6_0():
@@ -2891,11 +2876,11 @@ def M_gg_96_6_0():
     return func
 
 
-def N_gg_96_6_0(theta, phi):
+def N_gg_96_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2907,7 +2892,7 @@ def M_gg_97_0_0():
     return func
 
 
-def N_gg_97_0_0(theta, phi):
+def N_gg_97_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2918,8 +2903,8 @@ def M_gg_97_2_0():
     return func
 
 
-def N_gg_97_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_97_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_97_4_0():
@@ -2929,8 +2914,8 @@ def M_gg_97_4_0():
     return func
 
 
-def N_gg_97_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_97_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_97_6_0():
@@ -2940,11 +2925,11 @@ def M_gg_97_6_0():
     return func
 
 
-def N_gg_97_6_0(theta, phi):
+def N_gg_97_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -2956,7 +2941,7 @@ def M_gg_98_0_0():
     return func
 
 
-def N_gg_98_0_0(theta, phi):
+def N_gg_98_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -2967,8 +2952,8 @@ def M_gg_98_2_0():
     return func
 
 
-def N_gg_98_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_98_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_98_4_0():
@@ -2978,8 +2963,8 @@ def M_gg_98_4_0():
     return func
 
 
-def N_gg_98_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_98_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_98_6_0():
@@ -2989,11 +2974,11 @@ def M_gg_98_6_0():
     return func
 
 
-def N_gg_98_6_0(theta, phi):
+def N_gg_98_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -3005,7 +2990,7 @@ def M_gg_99_0_0():
     return func
 
 
-def N_gg_99_0_0(theta, phi):
+def N_gg_99_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3016,8 +3001,8 @@ def M_gg_99_2_0():
     return func
 
 
-def N_gg_99_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_99_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_99_4_0():
@@ -3027,8 +3012,8 @@ def M_gg_99_4_0():
     return func
 
 
-def N_gg_99_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_99_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_100_0_0():
@@ -3038,7 +3023,7 @@ def M_gg_100_0_0():
     return func
 
 
-def N_gg_100_0_0(theta, phi):
+def N_gg_100_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3049,8 +3034,8 @@ def M_gg_100_2_0():
     return func
 
 
-def N_gg_100_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_100_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_100_4_0():
@@ -3060,8 +3045,8 @@ def M_gg_100_4_0():
     return func
 
 
-def N_gg_100_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_100_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_101_0_0():
@@ -3071,7 +3056,7 @@ def M_gg_101_0_0():
     return func
 
 
-def N_gg_101_0_0(theta, phi):
+def N_gg_101_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3082,8 +3067,8 @@ def M_gg_101_2_0():
     return func
 
 
-def N_gg_101_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_101_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_101_4_0():
@@ -3093,8 +3078,8 @@ def M_gg_101_4_0():
     return func
 
 
-def N_gg_101_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_101_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_101_6_0():
@@ -3104,11 +3089,11 @@ def M_gg_101_6_0():
     return func
 
 
-def N_gg_101_6_0(theta, phi):
+def N_gg_101_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -3120,7 +3105,7 @@ def M_gg_102_0_0():
     return func
 
 
-def N_gg_102_0_0(theta, phi):
+def N_gg_102_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3131,8 +3116,8 @@ def M_gg_102_2_0():
     return func
 
 
-def N_gg_102_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_102_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_102_4_0():
@@ -3142,8 +3127,8 @@ def M_gg_102_4_0():
     return func
 
 
-def N_gg_102_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_102_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_102_6_0():
@@ -3153,11 +3138,11 @@ def M_gg_102_6_0():
     return func
 
 
-def N_gg_102_6_0(theta, phi):
+def N_gg_102_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -3169,12 +3154,12 @@ def M_gg_102_8_0():
     return func
 
 
-def N_gg_102_8_0(theta, phi):
+def N_gg_102_8_0(theta, phi, xp=np):
     return (
-        (5355 / 2048) * np.cos(2 * phi)
-        + (11781 / 4096) * np.cos(4 * phi)
-        + (7293 / 2048) * np.cos(6 * phi)
-        + (109395 / 16384) * np.cos(8 * phi)
+        (5355 / 2048) * xp.cos(2 * phi)
+        + (11781 / 4096) * xp.cos(4 * phi)
+        + (7293 / 2048) * xp.cos(6 * phi)
+        + (109395 / 16384) * xp.cos(8 * phi)
         + 20825 / 16384
     )
 
@@ -3186,7 +3171,7 @@ def M_gg_103_0_0():
     return func
 
 
-def N_gg_103_0_0(theta, phi):
+def N_gg_103_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3197,8 +3182,8 @@ def M_gg_103_2_0():
     return func
 
 
-def N_gg_103_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_103_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_103_4_0():
@@ -3208,8 +3193,8 @@ def M_gg_103_4_0():
     return func
 
 
-def N_gg_103_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_103_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_104_0_0():
@@ -3219,7 +3204,7 @@ def M_gg_104_0_0():
     return func
 
 
-def N_gg_104_0_0(theta, phi):
+def N_gg_104_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3230,8 +3215,8 @@ def M_gg_104_2_0():
     return func
 
 
-def N_gg_104_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_104_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_104_4_0():
@@ -3241,8 +3226,8 @@ def M_gg_104_4_0():
     return func
 
 
-def N_gg_104_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_104_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_105_0_0():
@@ -3252,7 +3237,7 @@ def M_gg_105_0_0():
     return func
 
 
-def N_gg_105_0_0(theta, phi):
+def N_gg_105_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3263,8 +3248,8 @@ def M_gg_105_2_0():
     return func
 
 
-def N_gg_105_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_105_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_105_4_0():
@@ -3274,8 +3259,8 @@ def M_gg_105_4_0():
     return func
 
 
-def N_gg_105_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_105_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_106_0_0():
@@ -3285,7 +3270,7 @@ def M_gg_106_0_0():
     return func
 
 
-def N_gg_106_0_0(theta, phi):
+def N_gg_106_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3296,8 +3281,8 @@ def M_gg_106_2_0():
     return func
 
 
-def N_gg_106_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_106_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_106_4_0():
@@ -3307,8 +3292,8 @@ def M_gg_106_4_0():
     return func
 
 
-def N_gg_106_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_106_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_107_0_0():
@@ -3318,7 +3303,7 @@ def M_gg_107_0_0():
     return func
 
 
-def N_gg_107_0_0(theta, phi):
+def N_gg_107_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3329,8 +3314,8 @@ def M_gg_107_2_0():
     return func
 
 
-def N_gg_107_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_107_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_107_4_0():
@@ -3340,8 +3325,8 @@ def M_gg_107_4_0():
     return func
 
 
-def N_gg_107_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_107_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_108_0_0():
@@ -3351,7 +3336,7 @@ def M_gg_108_0_0():
     return func
 
 
-def N_gg_108_0_0(theta, phi):
+def N_gg_108_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3362,8 +3347,8 @@ def M_gg_108_2_0():
     return func
 
 
-def N_gg_108_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_108_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_108_4_0():
@@ -3373,8 +3358,8 @@ def M_gg_108_4_0():
     return func
 
 
-def N_gg_108_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_108_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_109_0_0():
@@ -3384,7 +3369,7 @@ def M_gg_109_0_0():
     return func
 
 
-def N_gg_109_0_0(theta, phi):
+def N_gg_109_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3395,8 +3380,8 @@ def M_gg_109_2_0():
     return func
 
 
-def N_gg_109_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_109_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_109_4_0():
@@ -3406,8 +3391,8 @@ def M_gg_109_4_0():
     return func
 
 
-def N_gg_109_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_109_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_110_0_0():
@@ -3417,7 +3402,7 @@ def M_gg_110_0_0():
     return func
 
 
-def N_gg_110_0_0(theta, phi):
+def N_gg_110_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3428,8 +3413,8 @@ def M_gg_110_2_0():
     return func
 
 
-def N_gg_110_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_110_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_110_4_0():
@@ -3439,8 +3424,8 @@ def M_gg_110_4_0():
     return func
 
 
-def N_gg_110_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_110_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_111_0_0():
@@ -3450,7 +3435,7 @@ def M_gg_111_0_0():
     return func
 
 
-def N_gg_111_0_0(theta, phi):
+def N_gg_111_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3461,8 +3446,8 @@ def M_gg_111_2_0():
     return func
 
 
-def N_gg_111_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_111_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_111_4_0():
@@ -3472,8 +3457,8 @@ def M_gg_111_4_0():
     return func
 
 
-def N_gg_111_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_111_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_112_0_0():
@@ -3483,7 +3468,7 @@ def M_gg_112_0_0():
     return func
 
 
-def N_gg_112_0_0(theta, phi):
+def N_gg_112_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3494,8 +3479,8 @@ def M_gg_112_2_0():
     return func
 
 
-def N_gg_112_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_112_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_112_4_0():
@@ -3505,8 +3490,8 @@ def M_gg_112_4_0():
     return func
 
 
-def N_gg_112_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_112_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_113_0_0():
@@ -3516,7 +3501,7 @@ def M_gg_113_0_0():
     return func
 
 
-def N_gg_113_0_0(theta, phi):
+def N_gg_113_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3527,8 +3512,8 @@ def M_gg_113_2_0():
     return func
 
 
-def N_gg_113_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_113_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_113_4_0():
@@ -3538,8 +3523,8 @@ def M_gg_113_4_0():
     return func
 
 
-def N_gg_113_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_113_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_113_6_0():
@@ -3549,11 +3534,11 @@ def M_gg_113_6_0():
     return func
 
 
-def N_gg_113_6_0(theta, phi):
+def N_gg_113_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -3565,7 +3550,7 @@ def M_gg_114_0_0():
     return func
 
 
-def N_gg_114_0_0(theta, phi):
+def N_gg_114_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3576,8 +3561,8 @@ def M_gg_114_2_0():
     return func
 
 
-def N_gg_114_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_114_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_114_4_0():
@@ -3587,8 +3572,8 @@ def M_gg_114_4_0():
     return func
 
 
-def N_gg_114_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_114_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_115_0_0():
@@ -3598,7 +3583,7 @@ def M_gg_115_0_0():
     return func
 
 
-def N_gg_115_0_0(theta, phi):
+def N_gg_115_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3609,8 +3594,8 @@ def M_gg_115_2_0():
     return func
 
 
-def N_gg_115_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_115_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_115_4_0():
@@ -3620,8 +3605,8 @@ def M_gg_115_4_0():
     return func
 
 
-def N_gg_115_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_115_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_115_6_0():
@@ -3631,11 +3616,11 @@ def M_gg_115_6_0():
     return func
 
 
-def N_gg_115_6_0(theta, phi):
+def N_gg_115_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -3647,7 +3632,7 @@ def M_gg_116_0_0():
     return func
 
 
-def N_gg_116_0_0(theta, phi):
+def N_gg_116_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3658,8 +3643,8 @@ def M_gg_116_2_0():
     return func
 
 
-def N_gg_116_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_116_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_116_4_0():
@@ -3669,8 +3654,8 @@ def M_gg_116_4_0():
     return func
 
 
-def N_gg_116_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_116_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_117_0_0():
@@ -3680,7 +3665,7 @@ def M_gg_117_0_0():
     return func
 
 
-def N_gg_117_0_0(theta, phi):
+def N_gg_117_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3691,8 +3676,8 @@ def M_gg_117_2_0():
     return func
 
 
-def N_gg_117_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_117_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_117_4_0():
@@ -3702,8 +3687,8 @@ def M_gg_117_4_0():
     return func
 
 
-def N_gg_117_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_117_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_118_0_0():
@@ -3713,7 +3698,7 @@ def M_gg_118_0_0():
     return func
 
 
-def N_gg_118_0_0(theta, phi):
+def N_gg_118_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3724,8 +3709,8 @@ def M_gg_118_2_0():
     return func
 
 
-def N_gg_118_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_118_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_118_4_0():
@@ -3735,8 +3720,8 @@ def M_gg_118_4_0():
     return func
 
 
-def N_gg_118_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_118_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_118_6_0():
@@ -3746,11 +3731,11 @@ def M_gg_118_6_0():
     return func
 
 
-def N_gg_118_6_0(theta, phi):
+def N_gg_118_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -3762,7 +3747,7 @@ def M_gg_119_0_0():
     return func
 
 
-def N_gg_119_0_0(theta, phi):
+def N_gg_119_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -3773,8 +3758,8 @@ def M_gg_119_2_0():
     return func
 
 
-def N_gg_119_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_gg_119_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_gg_119_4_0():
@@ -3784,8 +3769,8 @@ def M_gg_119_4_0():
     return func
 
 
-def N_gg_119_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_gg_119_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_gg_119_6_0():
@@ -3795,11 +3780,11 @@ def M_gg_119_6_0():
     return func
 
 
-def N_gg_119_6_0(theta, phi):
+def N_gg_119_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -3811,8 +3796,8 @@ def M_gv_0_1_0():
     return func
 
 
-def N_gv_0_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_0_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_1_1_0():
@@ -3822,8 +3807,8 @@ def M_gv_1_1_0():
     return func
 
 
-def N_gv_1_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_1_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_2_1_0():
@@ -3833,8 +3818,8 @@ def M_gv_2_1_0():
     return func
 
 
-def N_gv_2_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_2_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_3_1_0():
@@ -3844,8 +3829,8 @@ def M_gv_3_1_0():
     return func
 
 
-def N_gv_3_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_3_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_4_1_0():
@@ -3855,8 +3840,8 @@ def M_gv_4_1_0():
     return func
 
 
-def N_gv_4_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_4_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_5_1_0():
@@ -3866,8 +3851,8 @@ def M_gv_5_1_0():
     return func
 
 
-def N_gv_5_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_5_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_6_1_0():
@@ -3877,8 +3862,8 @@ def M_gv_6_1_0():
     return func
 
 
-def N_gv_6_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_6_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_7_1_0():
@@ -3888,8 +3873,8 @@ def M_gv_7_1_0():
     return func
 
 
-def N_gv_7_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_7_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_8_1_0():
@@ -3899,8 +3884,8 @@ def M_gv_8_1_0():
     return func
 
 
-def N_gv_8_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_8_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_9_1_0():
@@ -3910,8 +3895,8 @@ def M_gv_9_1_0():
     return func
 
 
-def N_gv_9_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_9_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_10_1_0():
@@ -3921,8 +3906,8 @@ def M_gv_10_1_0():
     return func
 
 
-def N_gv_10_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_10_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_11_1_0():
@@ -3932,8 +3917,8 @@ def M_gv_11_1_0():
     return func
 
 
-def N_gv_11_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_11_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_11_3_0():
@@ -3943,8 +3928,8 @@ def M_gv_11_3_0():
     return func
 
 
-def N_gv_11_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_11_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_12_1_0():
@@ -3954,8 +3939,8 @@ def M_gv_12_1_0():
     return func
 
 
-def N_gv_12_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_12_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_13_1_0():
@@ -3965,8 +3950,8 @@ def M_gv_13_1_0():
     return func
 
 
-def N_gv_13_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_13_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_13_3_0():
@@ -3976,8 +3961,8 @@ def M_gv_13_3_0():
     return func
 
 
-def N_gv_13_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_13_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_14_1_0():
@@ -3987,8 +3972,8 @@ def M_gv_14_1_0():
     return func
 
 
-def N_gv_14_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_14_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_15_1_0():
@@ -3998,8 +3983,8 @@ def M_gv_15_1_0():
     return func
 
 
-def N_gv_15_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_15_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_16_1_0():
@@ -4009,8 +3994,8 @@ def M_gv_16_1_0():
     return func
 
 
-def N_gv_16_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_16_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_17_1_0():
@@ -4020,8 +4005,8 @@ def M_gv_17_1_0():
     return func
 
 
-def N_gv_17_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_17_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_18_1_0():
@@ -4031,8 +4016,8 @@ def M_gv_18_1_0():
     return func
 
 
-def N_gv_18_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_18_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_19_1_0():
@@ -4042,8 +4027,8 @@ def M_gv_19_1_0():
     return func
 
 
-def N_gv_19_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_19_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_20_1_0():
@@ -4053,8 +4038,8 @@ def M_gv_20_1_0():
     return func
 
 
-def N_gv_20_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_20_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_21_1_0():
@@ -4064,8 +4049,8 @@ def M_gv_21_1_0():
     return func
 
 
-def N_gv_21_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_21_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_22_1_0():
@@ -4075,8 +4060,8 @@ def M_gv_22_1_0():
     return func
 
 
-def N_gv_22_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_22_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_23_1_0():
@@ -4086,8 +4071,8 @@ def M_gv_23_1_0():
     return func
 
 
-def N_gv_23_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_23_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_24_1_0():
@@ -4097,8 +4082,8 @@ def M_gv_24_1_0():
     return func
 
 
-def N_gv_24_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_24_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_25_1_0():
@@ -4108,8 +4093,8 @@ def M_gv_25_1_0():
     return func
 
 
-def N_gv_25_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_25_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_25_3_0():
@@ -4119,8 +4104,8 @@ def M_gv_25_3_0():
     return func
 
 
-def N_gv_25_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_25_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_26_1_0():
@@ -4130,8 +4115,8 @@ def M_gv_26_1_0():
     return func
 
 
-def N_gv_26_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_26_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_26_3_0():
@@ -4141,8 +4126,8 @@ def M_gv_26_3_0():
     return func
 
 
-def N_gv_26_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_26_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_27_1_0():
@@ -4152,8 +4137,8 @@ def M_gv_27_1_0():
     return func
 
 
-def N_gv_27_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_27_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_27_3_0():
@@ -4163,8 +4148,8 @@ def M_gv_27_3_0():
     return func
 
 
-def N_gv_27_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_27_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_28_1_0():
@@ -4174,8 +4159,8 @@ def M_gv_28_1_0():
     return func
 
 
-def N_gv_28_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_28_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_28_3_0():
@@ -4185,8 +4170,8 @@ def M_gv_28_3_0():
     return func
 
 
-def N_gv_28_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_28_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_29_1_0():
@@ -4196,8 +4181,8 @@ def M_gv_29_1_0():
     return func
 
 
-def N_gv_29_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_29_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_29_3_0():
@@ -4207,8 +4192,8 @@ def M_gv_29_3_0():
     return func
 
 
-def N_gv_29_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_29_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_30_1_0():
@@ -4218,8 +4203,8 @@ def M_gv_30_1_0():
     return func
 
 
-def N_gv_30_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_30_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_31_1_0():
@@ -4229,8 +4214,8 @@ def M_gv_31_1_0():
     return func
 
 
-def N_gv_31_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_31_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_31_3_0():
@@ -4240,8 +4225,8 @@ def M_gv_31_3_0():
     return func
 
 
-def N_gv_31_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_31_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_32_1_0():
@@ -4251,8 +4236,8 @@ def M_gv_32_1_0():
     return func
 
 
-def N_gv_32_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_32_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_32_3_0():
@@ -4262,8 +4247,8 @@ def M_gv_32_3_0():
     return func
 
 
-def N_gv_32_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_32_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_33_1_0():
@@ -4273,8 +4258,8 @@ def M_gv_33_1_0():
     return func
 
 
-def N_gv_33_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_33_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_33_3_0():
@@ -4284,8 +4269,8 @@ def M_gv_33_3_0():
     return func
 
 
-def N_gv_33_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_33_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_34_1_0():
@@ -4295,8 +4280,8 @@ def M_gv_34_1_0():
     return func
 
 
-def N_gv_34_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_34_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_34_3_0():
@@ -4306,8 +4291,8 @@ def M_gv_34_3_0():
     return func
 
 
-def N_gv_34_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_34_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_35_1_0():
@@ -4317,8 +4302,8 @@ def M_gv_35_1_0():
     return func
 
 
-def N_gv_35_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_35_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_35_3_0():
@@ -4328,8 +4313,8 @@ def M_gv_35_3_0():
     return func
 
 
-def N_gv_35_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_35_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_36_1_0():
@@ -4339,8 +4324,8 @@ def M_gv_36_1_0():
     return func
 
 
-def N_gv_36_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_36_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_36_3_0():
@@ -4350,8 +4335,8 @@ def M_gv_36_3_0():
     return func
 
 
-def N_gv_36_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_36_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_37_1_0():
@@ -4361,8 +4346,8 @@ def M_gv_37_1_0():
     return func
 
 
-def N_gv_37_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_37_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_37_3_0():
@@ -4372,8 +4357,8 @@ def M_gv_37_3_0():
     return func
 
 
-def N_gv_37_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_37_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_38_1_0():
@@ -4383,8 +4368,8 @@ def M_gv_38_1_0():
     return func
 
 
-def N_gv_38_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_38_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_38_3_0():
@@ -4394,8 +4379,8 @@ def M_gv_38_3_0():
     return func
 
 
-def N_gv_38_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_38_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_39_1_0():
@@ -4405,8 +4390,8 @@ def M_gv_39_1_0():
     return func
 
 
-def N_gv_39_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_39_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_39_3_0():
@@ -4416,8 +4401,8 @@ def M_gv_39_3_0():
     return func
 
 
-def N_gv_39_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_39_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_40_1_0():
@@ -4427,8 +4412,8 @@ def M_gv_40_1_0():
     return func
 
 
-def N_gv_40_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_40_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_40_3_0():
@@ -4438,8 +4423,8 @@ def M_gv_40_3_0():
     return func
 
 
-def N_gv_40_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_40_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_41_1_0():
@@ -4449,8 +4434,8 @@ def M_gv_41_1_0():
     return func
 
 
-def N_gv_41_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_41_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_41_3_0():
@@ -4460,8 +4445,8 @@ def M_gv_41_3_0():
     return func
 
 
-def N_gv_41_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_41_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_42_1_0():
@@ -4471,8 +4456,8 @@ def M_gv_42_1_0():
     return func
 
 
-def N_gv_42_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_42_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_42_3_0():
@@ -4482,8 +4467,8 @@ def M_gv_42_3_0():
     return func
 
 
-def N_gv_42_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_42_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_43_1_0():
@@ -4493,8 +4478,8 @@ def M_gv_43_1_0():
     return func
 
 
-def N_gv_43_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_43_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_43_3_0():
@@ -4504,8 +4489,8 @@ def M_gv_43_3_0():
     return func
 
 
-def N_gv_43_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_43_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_44_1_0():
@@ -4515,8 +4500,8 @@ def M_gv_44_1_0():
     return func
 
 
-def N_gv_44_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_44_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_44_3_0():
@@ -4526,8 +4511,8 @@ def M_gv_44_3_0():
     return func
 
 
-def N_gv_44_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_44_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_45_1_0():
@@ -4537,8 +4522,8 @@ def M_gv_45_1_0():
     return func
 
 
-def N_gv_45_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_45_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_45_3_0():
@@ -4548,8 +4533,8 @@ def M_gv_45_3_0():
     return func
 
 
-def N_gv_45_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_45_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_45_5_0():
@@ -4559,11 +4544,11 @@ def M_gv_45_5_0():
     return func
 
 
-def N_gv_45_5_0(theta, phi):
+def N_gv_45_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -4574,8 +4559,8 @@ def M_gv_46_1_0():
     return func
 
 
-def N_gv_46_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_46_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_46_3_0():
@@ -4585,8 +4570,8 @@ def M_gv_46_3_0():
     return func
 
 
-def N_gv_46_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_46_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_47_1_0():
@@ -4596,8 +4581,8 @@ def M_gv_47_1_0():
     return func
 
 
-def N_gv_47_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_47_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_47_3_0():
@@ -4607,8 +4592,8 @@ def M_gv_47_3_0():
     return func
 
 
-def N_gv_47_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_47_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_47_5_0():
@@ -4618,11 +4603,11 @@ def M_gv_47_5_0():
     return func
 
 
-def N_gv_47_5_0(theta, phi):
+def N_gv_47_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -4633,8 +4618,8 @@ def M_gv_48_1_0():
     return func
 
 
-def N_gv_48_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_48_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_48_3_0():
@@ -4644,8 +4629,8 @@ def M_gv_48_3_0():
     return func
 
 
-def N_gv_48_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_48_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_49_1_0():
@@ -4655,8 +4640,8 @@ def M_gv_49_1_0():
     return func
 
 
-def N_gv_49_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_49_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_49_3_0():
@@ -4666,8 +4651,8 @@ def M_gv_49_3_0():
     return func
 
 
-def N_gv_49_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_49_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_50_1_0():
@@ -4677,8 +4662,8 @@ def M_gv_50_1_0():
     return func
 
 
-def N_gv_50_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_50_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_50_3_0():
@@ -4688,8 +4673,8 @@ def M_gv_50_3_0():
     return func
 
 
-def N_gv_50_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_50_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_51_1_0():
@@ -4699,8 +4684,8 @@ def M_gv_51_1_0():
     return func
 
 
-def N_gv_51_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_51_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_51_3_0():
@@ -4710,8 +4695,8 @@ def M_gv_51_3_0():
     return func
 
 
-def N_gv_51_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_51_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_52_1_0():
@@ -4721,8 +4706,8 @@ def M_gv_52_1_0():
     return func
 
 
-def N_gv_52_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_52_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_52_3_0():
@@ -4732,8 +4717,8 @@ def M_gv_52_3_0():
     return func
 
 
-def N_gv_52_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_52_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_53_1_0():
@@ -4743,8 +4728,8 @@ def M_gv_53_1_0():
     return func
 
 
-def N_gv_53_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_53_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_53_3_0():
@@ -4754,8 +4739,8 @@ def M_gv_53_3_0():
     return func
 
 
-def N_gv_53_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_53_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_54_1_0():
@@ -4765,8 +4750,8 @@ def M_gv_54_1_0():
     return func
 
 
-def N_gv_54_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_54_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_54_3_0():
@@ -4776,8 +4761,8 @@ def M_gv_54_3_0():
     return func
 
 
-def N_gv_54_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_54_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_55_1_0():
@@ -4787,8 +4772,8 @@ def M_gv_55_1_0():
     return func
 
 
-def N_gv_55_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_55_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_55_3_0():
@@ -4798,8 +4783,8 @@ def M_gv_55_3_0():
     return func
 
 
-def N_gv_55_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_55_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_56_1_0():
@@ -4809,8 +4794,8 @@ def M_gv_56_1_0():
     return func
 
 
-def N_gv_56_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_56_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_56_3_0():
@@ -4820,8 +4805,8 @@ def M_gv_56_3_0():
     return func
 
 
-def N_gv_56_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_56_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_57_1_0():
@@ -4831,8 +4816,8 @@ def M_gv_57_1_0():
     return func
 
 
-def N_gv_57_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_57_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_57_3_0():
@@ -4842,8 +4827,8 @@ def M_gv_57_3_0():
     return func
 
 
-def N_gv_57_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_57_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_58_1_0():
@@ -4853,8 +4838,8 @@ def M_gv_58_1_0():
     return func
 
 
-def N_gv_58_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_58_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_58_3_0():
@@ -4864,8 +4849,8 @@ def M_gv_58_3_0():
     return func
 
 
-def N_gv_58_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_58_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_59_1_0():
@@ -4875,8 +4860,8 @@ def M_gv_59_1_0():
     return func
 
 
-def N_gv_59_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_59_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_59_3_0():
@@ -4886,8 +4871,8 @@ def M_gv_59_3_0():
     return func
 
 
-def N_gv_59_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_59_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_60_1_0():
@@ -4897,8 +4882,8 @@ def M_gv_60_1_0():
     return func
 
 
-def N_gv_60_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_60_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_60_3_0():
@@ -4908,8 +4893,8 @@ def M_gv_60_3_0():
     return func
 
 
-def N_gv_60_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_60_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_61_1_0():
@@ -4919,8 +4904,8 @@ def M_gv_61_1_0():
     return func
 
 
-def N_gv_61_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_61_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_61_3_0():
@@ -4930,8 +4915,8 @@ def M_gv_61_3_0():
     return func
 
 
-def N_gv_61_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_61_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_62_1_0():
@@ -4941,8 +4926,8 @@ def M_gv_62_1_0():
     return func
 
 
-def N_gv_62_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_62_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_62_3_0():
@@ -4952,8 +4937,8 @@ def M_gv_62_3_0():
     return func
 
 
-def N_gv_62_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_62_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_63_1_0():
@@ -4963,8 +4948,8 @@ def M_gv_63_1_0():
     return func
 
 
-def N_gv_63_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_63_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_63_3_0():
@@ -4974,8 +4959,8 @@ def M_gv_63_3_0():
     return func
 
 
-def N_gv_63_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_63_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_64_1_0():
@@ -4985,8 +4970,8 @@ def M_gv_64_1_0():
     return func
 
 
-def N_gv_64_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_64_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_64_3_0():
@@ -4996,8 +4981,8 @@ def M_gv_64_3_0():
     return func
 
 
-def N_gv_64_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_64_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_65_1_0():
@@ -5007,8 +4992,8 @@ def M_gv_65_1_0():
     return func
 
 
-def N_gv_65_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_65_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_65_3_0():
@@ -5018,8 +5003,8 @@ def M_gv_65_3_0():
     return func
 
 
-def N_gv_65_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_65_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_66_1_0():
@@ -5029,8 +5014,8 @@ def M_gv_66_1_0():
     return func
 
 
-def N_gv_66_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_66_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_66_3_0():
@@ -5040,8 +5025,8 @@ def M_gv_66_3_0():
     return func
 
 
-def N_gv_66_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_66_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_67_1_0():
@@ -5051,8 +5036,8 @@ def M_gv_67_1_0():
     return func
 
 
-def N_gv_67_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_67_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_67_3_0():
@@ -5062,8 +5047,8 @@ def M_gv_67_3_0():
     return func
 
 
-def N_gv_67_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_67_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_67_5_0():
@@ -5073,11 +5058,11 @@ def M_gv_67_5_0():
     return func
 
 
-def N_gv_67_5_0(theta, phi):
+def N_gv_67_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5088,8 +5073,8 @@ def M_gv_68_1_0():
     return func
 
 
-def N_gv_68_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_68_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_68_3_0():
@@ -5099,8 +5084,8 @@ def M_gv_68_3_0():
     return func
 
 
-def N_gv_68_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_68_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_69_1_0():
@@ -5110,8 +5095,8 @@ def M_gv_69_1_0():
     return func
 
 
-def N_gv_69_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_69_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_69_3_0():
@@ -5121,8 +5106,8 @@ def M_gv_69_3_0():
     return func
 
 
-def N_gv_69_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_69_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_69_5_0():
@@ -5132,11 +5117,11 @@ def M_gv_69_5_0():
     return func
 
 
-def N_gv_69_5_0(theta, phi):
+def N_gv_69_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5147,8 +5132,8 @@ def M_gv_70_1_0():
     return func
 
 
-def N_gv_70_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_70_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_70_3_0():
@@ -5158,8 +5143,8 @@ def M_gv_70_3_0():
     return func
 
 
-def N_gv_70_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_70_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_71_1_0():
@@ -5169,8 +5154,8 @@ def M_gv_71_1_0():
     return func
 
 
-def N_gv_71_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_71_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_71_3_0():
@@ -5180,8 +5165,8 @@ def M_gv_71_3_0():
     return func
 
 
-def N_gv_71_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_71_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_71_5_0():
@@ -5191,11 +5176,11 @@ def M_gv_71_5_0():
     return func
 
 
-def N_gv_71_5_0(theta, phi):
+def N_gv_71_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5206,8 +5191,8 @@ def M_gv_72_1_0():
     return func
 
 
-def N_gv_72_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_72_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_72_3_0():
@@ -5217,8 +5202,8 @@ def M_gv_72_3_0():
     return func
 
 
-def N_gv_72_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_72_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_73_1_0():
@@ -5228,8 +5213,8 @@ def M_gv_73_1_0():
     return func
 
 
-def N_gv_73_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_73_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_73_3_0():
@@ -5239,8 +5224,8 @@ def M_gv_73_3_0():
     return func
 
 
-def N_gv_73_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_73_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_74_1_0():
@@ -5250,8 +5235,8 @@ def M_gv_74_1_0():
     return func
 
 
-def N_gv_74_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_74_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_74_3_0():
@@ -5261,8 +5246,8 @@ def M_gv_74_3_0():
     return func
 
 
-def N_gv_74_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_74_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_75_1_0():
@@ -5272,8 +5257,8 @@ def M_gv_75_1_0():
     return func
 
 
-def N_gv_75_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_75_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_75_3_0():
@@ -5283,8 +5268,8 @@ def M_gv_75_3_0():
     return func
 
 
-def N_gv_75_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_75_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_76_1_0():
@@ -5294,8 +5279,8 @@ def M_gv_76_1_0():
     return func
 
 
-def N_gv_76_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_76_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_76_3_0():
@@ -5305,8 +5290,8 @@ def M_gv_76_3_0():
     return func
 
 
-def N_gv_76_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_76_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_77_1_0():
@@ -5316,8 +5301,8 @@ def M_gv_77_1_0():
     return func
 
 
-def N_gv_77_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_77_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_77_3_0():
@@ -5327,8 +5312,8 @@ def M_gv_77_3_0():
     return func
 
 
-def N_gv_77_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_77_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_78_1_0():
@@ -5338,8 +5323,8 @@ def M_gv_78_1_0():
     return func
 
 
-def N_gv_78_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_78_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_78_3_0():
@@ -5349,8 +5334,8 @@ def M_gv_78_3_0():
     return func
 
 
-def N_gv_78_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_78_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_79_1_0():
@@ -5360,8 +5345,8 @@ def M_gv_79_1_0():
     return func
 
 
-def N_gv_79_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_79_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_79_3_0():
@@ -5371,8 +5356,8 @@ def M_gv_79_3_0():
     return func
 
 
-def N_gv_79_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_79_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_80_1_0():
@@ -5382,8 +5367,8 @@ def M_gv_80_1_0():
     return func
 
 
-def N_gv_80_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_80_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_80_3_0():
@@ -5393,8 +5378,8 @@ def M_gv_80_3_0():
     return func
 
 
-def N_gv_80_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_80_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_81_1_0():
@@ -5404,8 +5389,8 @@ def M_gv_81_1_0():
     return func
 
 
-def N_gv_81_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_81_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_81_3_0():
@@ -5415,8 +5400,8 @@ def M_gv_81_3_0():
     return func
 
 
-def N_gv_81_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_81_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_82_1_0():
@@ -5426,8 +5411,8 @@ def M_gv_82_1_0():
     return func
 
 
-def N_gv_82_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_82_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_82_3_0():
@@ -5437,8 +5422,8 @@ def M_gv_82_3_0():
     return func
 
 
-def N_gv_82_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_82_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_83_1_0():
@@ -5448,8 +5433,8 @@ def M_gv_83_1_0():
     return func
 
 
-def N_gv_83_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_83_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_83_3_0():
@@ -5459,8 +5444,8 @@ def M_gv_83_3_0():
     return func
 
 
-def N_gv_83_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_83_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_84_1_0():
@@ -5470,8 +5455,8 @@ def M_gv_84_1_0():
     return func
 
 
-def N_gv_84_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_84_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_84_3_0():
@@ -5481,8 +5466,8 @@ def M_gv_84_3_0():
     return func
 
 
-def N_gv_84_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_84_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_84_5_0():
@@ -5492,11 +5477,11 @@ def M_gv_84_5_0():
     return func
 
 
-def N_gv_84_5_0(theta, phi):
+def N_gv_84_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5507,8 +5492,8 @@ def M_gv_85_1_0():
     return func
 
 
-def N_gv_85_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_85_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_85_3_0():
@@ -5518,8 +5503,8 @@ def M_gv_85_3_0():
     return func
 
 
-def N_gv_85_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_85_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_85_5_0():
@@ -5529,11 +5514,11 @@ def M_gv_85_5_0():
     return func
 
 
-def N_gv_85_5_0(theta, phi):
+def N_gv_85_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5544,8 +5529,8 @@ def M_gv_86_1_0():
     return func
 
 
-def N_gv_86_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_86_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_86_3_0():
@@ -5555,8 +5540,8 @@ def M_gv_86_3_0():
     return func
 
 
-def N_gv_86_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_86_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_86_5_0():
@@ -5566,11 +5551,11 @@ def M_gv_86_5_0():
     return func
 
 
-def N_gv_86_5_0(theta, phi):
+def N_gv_86_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5581,8 +5566,8 @@ def M_gv_87_1_0():
     return func
 
 
-def N_gv_87_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_87_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_87_3_0():
@@ -5592,8 +5577,8 @@ def M_gv_87_3_0():
     return func
 
 
-def N_gv_87_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_87_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_87_5_0():
@@ -5603,11 +5588,11 @@ def M_gv_87_5_0():
     return func
 
 
-def N_gv_87_5_0(theta, phi):
+def N_gv_87_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5618,8 +5603,8 @@ def M_gv_88_1_0():
     return func
 
 
-def N_gv_88_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_88_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_88_3_0():
@@ -5629,8 +5614,8 @@ def M_gv_88_3_0():
     return func
 
 
-def N_gv_88_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_88_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_88_5_0():
@@ -5640,11 +5625,11 @@ def M_gv_88_5_0():
     return func
 
 
-def N_gv_88_5_0(theta, phi):
+def N_gv_88_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5655,8 +5640,8 @@ def M_gv_89_1_0():
     return func
 
 
-def N_gv_89_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_89_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_89_3_0():
@@ -5666,8 +5651,8 @@ def M_gv_89_3_0():
     return func
 
 
-def N_gv_89_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_89_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_89_5_0():
@@ -5677,11 +5662,11 @@ def M_gv_89_5_0():
     return func
 
 
-def N_gv_89_5_0(theta, phi):
+def N_gv_89_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5692,8 +5677,8 @@ def M_gv_90_1_0():
     return func
 
 
-def N_gv_90_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_90_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_90_3_0():
@@ -5703,8 +5688,8 @@ def M_gv_90_3_0():
     return func
 
 
-def N_gv_90_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_90_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_91_1_0():
@@ -5714,8 +5699,8 @@ def M_gv_91_1_0():
     return func
 
 
-def N_gv_91_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_91_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_91_3_0():
@@ -5725,8 +5710,8 @@ def M_gv_91_3_0():
     return func
 
 
-def N_gv_91_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_91_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_92_1_0():
@@ -5736,8 +5721,8 @@ def M_gv_92_1_0():
     return func
 
 
-def N_gv_92_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_92_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_92_3_0():
@@ -5747,8 +5732,8 @@ def M_gv_92_3_0():
     return func
 
 
-def N_gv_92_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_92_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_92_5_0():
@@ -5758,11 +5743,11 @@ def M_gv_92_5_0():
     return func
 
 
-def N_gv_92_5_0(theta, phi):
+def N_gv_92_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5773,8 +5758,8 @@ def M_gv_93_1_0():
     return func
 
 
-def N_gv_93_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_93_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_93_3_0():
@@ -5784,8 +5769,8 @@ def M_gv_93_3_0():
     return func
 
 
-def N_gv_93_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_93_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_93_5_0():
@@ -5795,11 +5780,11 @@ def M_gv_93_5_0():
     return func
 
 
-def N_gv_93_5_0(theta, phi):
+def N_gv_93_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -5810,12 +5795,12 @@ def M_gv_93_7_0():
     return func
 
 
-def N_gv_93_7_0(theta, phi):
+def N_gv_93_7_0(theta, phi, xp=np):
     return (
-        -2625 / 1024 * np.cos(phi)
-        - 2835 / 1024 * np.cos(3 * phi)
-        - 3465 / 1024 * np.cos(5 * phi)
-        - 6435 / 1024 * np.cos(7 * phi)
+        -2625 / 1024 * xp.cos(phi)
+        - 2835 / 1024 * xp.cos(3 * phi)
+        - 3465 / 1024 * xp.cos(5 * phi)
+        - 6435 / 1024 * xp.cos(7 * phi)
     )
 
 
@@ -5826,8 +5811,8 @@ def M_gv_94_1_0():
     return func
 
 
-def N_gv_94_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_94_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_94_3_0():
@@ -5837,8 +5822,8 @@ def M_gv_94_3_0():
     return func
 
 
-def N_gv_94_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_94_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_95_1_0():
@@ -5848,8 +5833,8 @@ def M_gv_95_1_0():
     return func
 
 
-def N_gv_95_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_95_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_95_3_0():
@@ -5859,8 +5844,8 @@ def M_gv_95_3_0():
     return func
 
 
-def N_gv_95_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_95_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_96_1_0():
@@ -5870,8 +5855,8 @@ def M_gv_96_1_0():
     return func
 
 
-def N_gv_96_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_96_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_96_3_0():
@@ -5881,8 +5866,8 @@ def M_gv_96_3_0():
     return func
 
 
-def N_gv_96_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_96_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_97_1_0():
@@ -5892,8 +5877,8 @@ def M_gv_97_1_0():
     return func
 
 
-def N_gv_97_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_97_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_97_3_0():
@@ -5903,8 +5888,8 @@ def M_gv_97_3_0():
     return func
 
 
-def N_gv_97_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_97_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_98_1_0():
@@ -5914,8 +5899,8 @@ def M_gv_98_1_0():
     return func
 
 
-def N_gv_98_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_98_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_98_3_0():
@@ -5925,8 +5910,8 @@ def M_gv_98_3_0():
     return func
 
 
-def N_gv_98_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_98_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_99_1_0():
@@ -5936,8 +5921,8 @@ def M_gv_99_1_0():
     return func
 
 
-def N_gv_99_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_99_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_99_3_0():
@@ -5947,8 +5932,8 @@ def M_gv_99_3_0():
     return func
 
 
-def N_gv_99_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_99_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_100_1_0():
@@ -5958,8 +5943,8 @@ def M_gv_100_1_0():
     return func
 
 
-def N_gv_100_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_100_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_100_3_0():
@@ -5969,8 +5954,8 @@ def M_gv_100_3_0():
     return func
 
 
-def N_gv_100_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_100_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_101_1_0():
@@ -5980,8 +5965,8 @@ def M_gv_101_1_0():
     return func
 
 
-def N_gv_101_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_101_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_101_3_0():
@@ -5991,8 +5976,8 @@ def M_gv_101_3_0():
     return func
 
 
-def N_gv_101_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_101_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_102_1_0():
@@ -6002,8 +5987,8 @@ def M_gv_102_1_0():
     return func
 
 
-def N_gv_102_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_102_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_102_3_0():
@@ -6013,8 +5998,8 @@ def M_gv_102_3_0():
     return func
 
 
-def N_gv_102_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_102_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_103_1_0():
@@ -6024,8 +6009,8 @@ def M_gv_103_1_0():
     return func
 
 
-def N_gv_103_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_103_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_103_3_0():
@@ -6035,8 +6020,8 @@ def M_gv_103_3_0():
     return func
 
 
-def N_gv_103_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_103_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_104_1_0():
@@ -6046,8 +6031,8 @@ def M_gv_104_1_0():
     return func
 
 
-def N_gv_104_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_104_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_104_3_0():
@@ -6057,8 +6042,8 @@ def M_gv_104_3_0():
     return func
 
 
-def N_gv_104_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_104_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_104_5_0():
@@ -6068,11 +6053,11 @@ def M_gv_104_5_0():
     return func
 
 
-def N_gv_104_5_0(theta, phi):
+def N_gv_104_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -6083,8 +6068,8 @@ def M_gv_105_1_0():
     return func
 
 
-def N_gv_105_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_105_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_105_3_0():
@@ -6094,8 +6079,8 @@ def M_gv_105_3_0():
     return func
 
 
-def N_gv_105_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_105_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_106_1_0():
@@ -6105,8 +6090,8 @@ def M_gv_106_1_0():
     return func
 
 
-def N_gv_106_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_106_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_106_3_0():
@@ -6116,8 +6101,8 @@ def M_gv_106_3_0():
     return func
 
 
-def N_gv_106_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_106_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_106_5_0():
@@ -6127,11 +6112,11 @@ def M_gv_106_5_0():
     return func
 
 
-def N_gv_106_5_0(theta, phi):
+def N_gv_106_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -6142,8 +6127,8 @@ def M_gv_107_1_0():
     return func
 
 
-def N_gv_107_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_107_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_107_3_0():
@@ -6153,8 +6138,8 @@ def M_gv_107_3_0():
     return func
 
 
-def N_gv_107_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_107_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_108_1_0():
@@ -6164,8 +6149,8 @@ def M_gv_108_1_0():
     return func
 
 
-def N_gv_108_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_108_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_108_3_0():
@@ -6175,8 +6160,8 @@ def M_gv_108_3_0():
     return func
 
 
-def N_gv_108_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_108_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_109_1_0():
@@ -6186,8 +6171,8 @@ def M_gv_109_1_0():
     return func
 
 
-def N_gv_109_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_109_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_109_3_0():
@@ -6197,8 +6182,8 @@ def M_gv_109_3_0():
     return func
 
 
-def N_gv_109_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_109_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_109_5_0():
@@ -6208,11 +6193,11 @@ def M_gv_109_5_0():
     return func
 
 
-def N_gv_109_5_0(theta, phi):
+def N_gv_109_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -6223,8 +6208,8 @@ def M_gv_110_1_0():
     return func
 
 
-def N_gv_110_1_0(theta, phi):
-    return -3 * np.cos(phi)
+def N_gv_110_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi)
 
 
 def M_gv_110_3_0():
@@ -6234,8 +6219,8 @@ def M_gv_110_3_0():
     return func
 
 
-def N_gv_110_3_0(theta, phi):
-    return -21 / 8 * np.cos(phi) - 35 / 8 * np.cos(3 * phi)
+def N_gv_110_3_0(theta, phi, xp=np):
+    return -21 / 8 * xp.cos(phi) - 35 / 8 * xp.cos(3 * phi)
 
 
 def M_gv_110_5_0():
@@ -6245,11 +6230,11 @@ def M_gv_110_5_0():
     return func
 
 
-def N_gv_110_5_0(theta, phi):
+def N_gv_110_5_0(theta, phi, xp=np):
     return (
-        -165 / 64 * np.cos(phi)
-        - 385 / 128 * np.cos(3 * phi)
-        - 693 / 128 * np.cos(5 * phi)
+        -165 / 64 * xp.cos(phi)
+        - 385 / 128 * xp.cos(3 * phi)
+        - 693 / 128 * xp.cos(5 * phi)
     )
 
 
@@ -6260,7 +6245,7 @@ def M_vv_0_0_0():
     return func
 
 
-def N_vv_0_0_0(theta, phi):
+def N_vv_0_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6271,8 +6256,8 @@ def M_vv_0_2_0():
     return func
 
 
-def N_vv_0_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_0_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_1_0_0():
@@ -6282,7 +6267,7 @@ def M_vv_1_0_0():
     return func
 
 
-def N_vv_1_0_0(theta, phi):
+def N_vv_1_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6293,8 +6278,8 @@ def M_vv_1_2_0():
     return func
 
 
-def N_vv_1_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_1_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_2_0_0():
@@ -6304,7 +6289,7 @@ def M_vv_2_0_0():
     return func
 
 
-def N_vv_2_0_0(theta, phi):
+def N_vv_2_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6315,8 +6300,8 @@ def M_vv_2_2_0():
     return func
 
 
-def N_vv_2_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_2_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_3_0_0():
@@ -6326,7 +6311,7 @@ def M_vv_3_0_0():
     return func
 
 
-def N_vv_3_0_0(theta, phi):
+def N_vv_3_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6337,7 +6322,7 @@ def M_vv_4_0_0():
     return func
 
 
-def N_vv_4_0_0(theta, phi):
+def N_vv_4_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6348,8 +6333,8 @@ def M_vv_4_2_0():
     return func
 
 
-def N_vv_4_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_4_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_5_0_0():
@@ -6359,7 +6344,7 @@ def M_vv_5_0_0():
     return func
 
 
-def N_vv_5_0_0(theta, phi):
+def N_vv_5_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6370,8 +6355,8 @@ def M_vv_5_2_0():
     return func
 
 
-def N_vv_5_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_5_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_6_0_0():
@@ -6381,7 +6366,7 @@ def M_vv_6_0_0():
     return func
 
 
-def N_vv_6_0_0(theta, phi):
+def N_vv_6_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6392,8 +6377,8 @@ def M_vv_6_2_0():
     return func
 
 
-def N_vv_6_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_6_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_7_0_0():
@@ -6403,7 +6388,7 @@ def M_vv_7_0_0():
     return func
 
 
-def N_vv_7_0_0(theta, phi):
+def N_vv_7_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6414,8 +6399,8 @@ def M_vv_7_2_0():
     return func
 
 
-def N_vv_7_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_7_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_8_0_0():
@@ -6425,7 +6410,7 @@ def M_vv_8_0_0():
     return func
 
 
-def N_vv_8_0_0(theta, phi):
+def N_vv_8_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6436,8 +6421,8 @@ def M_vv_8_2_0():
     return func
 
 
-def N_vv_8_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_8_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_8_4_0():
@@ -6447,8 +6432,8 @@ def M_vv_8_4_0():
     return func
 
 
-def N_vv_8_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_8_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_9_0_0():
@@ -6458,7 +6443,7 @@ def M_vv_9_0_0():
     return func
 
 
-def N_vv_9_0_0(theta, phi):
+def N_vv_9_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6469,8 +6454,8 @@ def M_vv_9_2_0():
     return func
 
 
-def N_vv_9_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_9_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_10_0_0():
@@ -6480,7 +6465,7 @@ def M_vv_10_0_0():
     return func
 
 
-def N_vv_10_0_0(theta, phi):
+def N_vv_10_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6491,8 +6476,8 @@ def M_vv_10_2_0():
     return func
 
 
-def N_vv_10_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_10_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_10_4_0():
@@ -6502,8 +6487,8 @@ def M_vv_10_4_0():
     return func
 
 
-def N_vv_10_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_10_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_11_0_0():
@@ -6513,7 +6498,7 @@ def M_vv_11_0_0():
     return func
 
 
-def N_vv_11_0_0(theta, phi):
+def N_vv_11_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6524,8 +6509,8 @@ def M_vv_11_2_0():
     return func
 
 
-def N_vv_11_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_11_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_12_0_0():
@@ -6535,7 +6520,7 @@ def M_vv_12_0_0():
     return func
 
 
-def N_vv_12_0_0(theta, phi):
+def N_vv_12_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6546,8 +6531,8 @@ def M_vv_12_2_0():
     return func
 
 
-def N_vv_12_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_12_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_12_4_0():
@@ -6557,8 +6542,8 @@ def M_vv_12_4_0():
     return func
 
 
-def N_vv_12_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_12_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_13_0_0():
@@ -6568,7 +6553,7 @@ def M_vv_13_0_0():
     return func
 
 
-def N_vv_13_0_0(theta, phi):
+def N_vv_13_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6579,8 +6564,8 @@ def M_vv_13_2_0():
     return func
 
 
-def N_vv_13_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_13_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_14_0_0():
@@ -6590,7 +6575,7 @@ def M_vv_14_0_0():
     return func
 
 
-def N_vv_14_0_0(theta, phi):
+def N_vv_14_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6601,8 +6586,8 @@ def M_vv_14_2_0():
     return func
 
 
-def N_vv_14_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_14_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_15_0_0():
@@ -6612,7 +6597,7 @@ def M_vv_15_0_0():
     return func
 
 
-def N_vv_15_0_0(theta, phi):
+def N_vv_15_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6623,8 +6608,8 @@ def M_vv_15_2_0():
     return func
 
 
-def N_vv_15_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_15_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_16_0_0():
@@ -6634,7 +6619,7 @@ def M_vv_16_0_0():
     return func
 
 
-def N_vv_16_0_0(theta, phi):
+def N_vv_16_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6645,8 +6630,8 @@ def M_vv_16_2_0():
     return func
 
 
-def N_vv_16_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_16_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_17_0_0():
@@ -6656,7 +6641,7 @@ def M_vv_17_0_0():
     return func
 
 
-def N_vv_17_0_0(theta, phi):
+def N_vv_17_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6667,8 +6652,8 @@ def M_vv_17_2_0():
     return func
 
 
-def N_vv_17_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_17_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_18_0_0():
@@ -6678,7 +6663,7 @@ def M_vv_18_0_0():
     return func
 
 
-def N_vv_18_0_0(theta, phi):
+def N_vv_18_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6689,8 +6674,8 @@ def M_vv_18_2_0():
     return func
 
 
-def N_vv_18_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_18_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_19_0_0():
@@ -6700,7 +6685,7 @@ def M_vv_19_0_0():
     return func
 
 
-def N_vv_19_0_0(theta, phi):
+def N_vv_19_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6711,8 +6696,8 @@ def M_vv_19_2_0():
     return func
 
 
-def N_vv_19_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_19_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_20_0_0():
@@ -6722,7 +6707,7 @@ def M_vv_20_0_0():
     return func
 
 
-def N_vv_20_0_0(theta, phi):
+def N_vv_20_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6733,8 +6718,8 @@ def M_vv_20_2_0():
     return func
 
 
-def N_vv_20_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_20_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_21_0_0():
@@ -6744,7 +6729,7 @@ def M_vv_21_0_0():
     return func
 
 
-def N_vv_21_0_0(theta, phi):
+def N_vv_21_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6755,8 +6740,8 @@ def M_vv_21_2_0():
     return func
 
 
-def N_vv_21_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_21_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_22_0_0():
@@ -6766,7 +6751,7 @@ def M_vv_22_0_0():
     return func
 
 
-def N_vv_22_0_0(theta, phi):
+def N_vv_22_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6777,8 +6762,8 @@ def M_vv_22_2_0():
     return func
 
 
-def N_vv_22_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_22_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_23_0_0():
@@ -6788,7 +6773,7 @@ def M_vv_23_0_0():
     return func
 
 
-def N_vv_23_0_0(theta, phi):
+def N_vv_23_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6799,8 +6784,8 @@ def M_vv_23_2_0():
     return func
 
 
-def N_vv_23_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_23_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_24_0_0():
@@ -6810,7 +6795,7 @@ def M_vv_24_0_0():
     return func
 
 
-def N_vv_24_0_0(theta, phi):
+def N_vv_24_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6821,8 +6806,8 @@ def M_vv_24_2_0():
     return func
 
 
-def N_vv_24_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_24_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_25_0_0():
@@ -6832,7 +6817,7 @@ def M_vv_25_0_0():
     return func
 
 
-def N_vv_25_0_0(theta, phi):
+def N_vv_25_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6843,8 +6828,8 @@ def M_vv_25_2_0():
     return func
 
 
-def N_vv_25_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_25_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_25_4_0():
@@ -6854,8 +6839,8 @@ def M_vv_25_4_0():
     return func
 
 
-def N_vv_25_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_25_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_26_0_0():
@@ -6865,7 +6850,7 @@ def M_vv_26_0_0():
     return func
 
 
-def N_vv_26_0_0(theta, phi):
+def N_vv_26_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6876,8 +6861,8 @@ def M_vv_26_2_0():
     return func
 
 
-def N_vv_26_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_26_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_26_4_0():
@@ -6887,8 +6872,8 @@ def M_vv_26_4_0():
     return func
 
 
-def N_vv_26_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_26_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_27_0_0():
@@ -6898,7 +6883,7 @@ def M_vv_27_0_0():
     return func
 
 
-def N_vv_27_0_0(theta, phi):
+def N_vv_27_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6909,8 +6894,8 @@ def M_vv_27_2_0():
     return func
 
 
-def N_vv_27_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_27_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_27_4_0():
@@ -6920,8 +6905,8 @@ def M_vv_27_4_0():
     return func
 
 
-def N_vv_27_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_27_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_28_0_0():
@@ -6931,7 +6916,7 @@ def M_vv_28_0_0():
     return func
 
 
-def N_vv_28_0_0(theta, phi):
+def N_vv_28_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6942,8 +6927,8 @@ def M_vv_28_2_0():
     return func
 
 
-def N_vv_28_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_28_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_28_4_0():
@@ -6953,8 +6938,8 @@ def M_vv_28_4_0():
     return func
 
 
-def N_vv_28_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_28_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_29_0_0():
@@ -6964,7 +6949,7 @@ def M_vv_29_0_0():
     return func
 
 
-def N_vv_29_0_0(theta, phi):
+def N_vv_29_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -6975,8 +6960,8 @@ def M_vv_29_2_0():
     return func
 
 
-def N_vv_29_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_29_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_29_4_0():
@@ -6986,8 +6971,8 @@ def M_vv_29_4_0():
     return func
 
 
-def N_vv_29_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_29_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_30_0_0():
@@ -6997,7 +6982,7 @@ def M_vv_30_0_0():
     return func
 
 
-def N_vv_30_0_0(theta, phi):
+def N_vv_30_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7008,8 +6993,8 @@ def M_vv_30_2_0():
     return func
 
 
-def N_vv_30_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_30_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_30_4_0():
@@ -7019,8 +7004,8 @@ def M_vv_30_4_0():
     return func
 
 
-def N_vv_30_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_30_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_31_0_0():
@@ -7030,7 +7015,7 @@ def M_vv_31_0_0():
     return func
 
 
-def N_vv_31_0_0(theta, phi):
+def N_vv_31_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7041,8 +7026,8 @@ def M_vv_31_2_0():
     return func
 
 
-def N_vv_31_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_31_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_32_0_0():
@@ -7052,7 +7037,7 @@ def M_vv_32_0_0():
     return func
 
 
-def N_vv_32_0_0(theta, phi):
+def N_vv_32_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7063,8 +7048,8 @@ def M_vv_32_2_0():
     return func
 
 
-def N_vv_32_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_32_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_33_0_0():
@@ -7074,7 +7059,7 @@ def M_vv_33_0_0():
     return func
 
 
-def N_vv_33_0_0(theta, phi):
+def N_vv_33_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7085,8 +7070,8 @@ def M_vv_33_2_0():
     return func
 
 
-def N_vv_33_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_33_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_33_4_0():
@@ -7096,8 +7081,8 @@ def M_vv_33_4_0():
     return func
 
 
-def N_vv_33_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_33_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_34_0_0():
@@ -7107,7 +7092,7 @@ def M_vv_34_0_0():
     return func
 
 
-def N_vv_34_0_0(theta, phi):
+def N_vv_34_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7118,8 +7103,8 @@ def M_vv_34_2_0():
     return func
 
 
-def N_vv_34_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_34_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_34_4_0():
@@ -7129,8 +7114,8 @@ def M_vv_34_4_0():
     return func
 
 
-def N_vv_34_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_34_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_34_6_0():
@@ -7140,11 +7125,11 @@ def M_vv_34_6_0():
     return func
 
 
-def N_vv_34_6_0(theta, phi):
+def N_vv_34_6_0(theta, phi, xp=np):
     return (
-        (1365 / 512) * np.cos(2 * phi)
-        + (819 / 256) * np.cos(4 * phi)
-        + (3003 / 512) * np.cos(6 * phi)
+        (1365 / 512) * xp.cos(2 * phi)
+        + (819 / 256) * xp.cos(4 * phi)
+        + (3003 / 512) * xp.cos(6 * phi)
         + 325 / 256
     )
 
@@ -7156,7 +7141,7 @@ def M_vv_35_0_0():
     return func
 
 
-def N_vv_35_0_0(theta, phi):
+def N_vv_35_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7167,8 +7152,8 @@ def M_vv_35_2_0():
     return func
 
 
-def N_vv_35_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_35_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_36_0_0():
@@ -7178,7 +7163,7 @@ def M_vv_36_0_0():
     return func
 
 
-def N_vv_36_0_0(theta, phi):
+def N_vv_36_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7189,8 +7174,8 @@ def M_vv_36_2_0():
     return func
 
 
-def N_vv_36_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_36_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_37_0_0():
@@ -7200,7 +7185,7 @@ def M_vv_37_0_0():
     return func
 
 
-def N_vv_37_0_0(theta, phi):
+def N_vv_37_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7211,8 +7196,8 @@ def M_vv_37_2_0():
     return func
 
 
-def N_vv_37_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_37_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_38_0_0():
@@ -7222,7 +7207,7 @@ def M_vv_38_0_0():
     return func
 
 
-def N_vv_38_0_0(theta, phi):
+def N_vv_38_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7233,8 +7218,8 @@ def M_vv_38_2_0():
     return func
 
 
-def N_vv_38_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_38_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_39_0_0():
@@ -7244,7 +7229,7 @@ def M_vv_39_0_0():
     return func
 
 
-def N_vv_39_0_0(theta, phi):
+def N_vv_39_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7255,8 +7240,8 @@ def M_vv_39_2_0():
     return func
 
 
-def N_vv_39_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_39_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_40_0_0():
@@ -7266,7 +7251,7 @@ def M_vv_40_0_0():
     return func
 
 
-def N_vv_40_0_0(theta, phi):
+def N_vv_40_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7277,8 +7262,8 @@ def M_vv_40_2_0():
     return func
 
 
-def N_vv_40_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_40_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_41_0_0():
@@ -7288,7 +7273,7 @@ def M_vv_41_0_0():
     return func
 
 
-def N_vv_41_0_0(theta, phi):
+def N_vv_41_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7299,8 +7284,8 @@ def M_vv_41_2_0():
     return func
 
 
-def N_vv_41_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_41_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_42_0_0():
@@ -7310,7 +7295,7 @@ def M_vv_42_0_0():
     return func
 
 
-def N_vv_42_0_0(theta, phi):
+def N_vv_42_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7321,8 +7306,8 @@ def M_vv_42_2_0():
     return func
 
 
-def N_vv_42_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_42_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_43_0_0():
@@ -7332,7 +7317,7 @@ def M_vv_43_0_0():
     return func
 
 
-def N_vv_43_0_0(theta, phi):
+def N_vv_43_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7343,8 +7328,8 @@ def M_vv_43_2_0():
     return func
 
 
-def N_vv_43_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_43_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_44_0_0():
@@ -7354,7 +7339,7 @@ def M_vv_44_0_0():
     return func
 
 
-def N_vv_44_0_0(theta, phi):
+def N_vv_44_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7365,8 +7350,8 @@ def M_vv_44_2_0():
     return func
 
 
-def N_vv_44_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_44_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_45_0_0():
@@ -7376,7 +7361,7 @@ def M_vv_45_0_0():
     return func
 
 
-def N_vv_45_0_0(theta, phi):
+def N_vv_45_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7387,8 +7372,8 @@ def M_vv_45_2_0():
     return func
 
 
-def N_vv_45_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_45_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_45_4_0():
@@ -7398,8 +7383,8 @@ def M_vv_45_4_0():
     return func
 
 
-def N_vv_45_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_45_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_46_0_0():
@@ -7409,7 +7394,7 @@ def M_vv_46_0_0():
     return func
 
 
-def N_vv_46_0_0(theta, phi):
+def N_vv_46_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7420,8 +7405,8 @@ def M_vv_46_2_0():
     return func
 
 
-def N_vv_46_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_46_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_47_0_0():
@@ -7431,7 +7416,7 @@ def M_vv_47_0_0():
     return func
 
 
-def N_vv_47_0_0(theta, phi):
+def N_vv_47_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7442,8 +7427,8 @@ def M_vv_47_2_0():
     return func
 
 
-def N_vv_47_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_47_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_47_4_0():
@@ -7453,8 +7438,8 @@ def M_vv_47_4_0():
     return func
 
 
-def N_vv_47_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_47_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_48_0_0():
@@ -7464,7 +7449,7 @@ def M_vv_48_0_0():
     return func
 
 
-def N_vv_48_0_0(theta, phi):
+def N_vv_48_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7475,8 +7460,8 @@ def M_vv_48_2_0():
     return func
 
 
-def N_vv_48_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_48_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_49_0_0():
@@ -7486,7 +7471,7 @@ def M_vv_49_0_0():
     return func
 
 
-def N_vv_49_0_0(theta, phi):
+def N_vv_49_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7497,8 +7482,8 @@ def M_vv_49_2_0():
     return func
 
 
-def N_vv_49_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_49_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_50_0_0():
@@ -7508,7 +7493,7 @@ def M_vv_50_0_0():
     return func
 
 
-def N_vv_50_0_0(theta, phi):
+def N_vv_50_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7519,8 +7504,8 @@ def M_vv_50_2_0():
     return func
 
 
-def N_vv_50_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_50_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_50_4_0():
@@ -7530,8 +7515,8 @@ def M_vv_50_4_0():
     return func
 
 
-def N_vv_50_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_50_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 def M_vv_51_0_0():
@@ -7541,7 +7526,7 @@ def M_vv_51_0_0():
     return func
 
 
-def N_vv_51_0_0(theta, phi):
+def N_vv_51_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -7552,8 +7537,8 @@ def M_vv_51_2_0():
     return func
 
 
-def N_vv_51_2_0(theta, phi):
-    return (15 / 4) * np.cos(2 * phi) + 5 / 4
+def N_vv_51_2_0(theta, phi, xp=np):
+    return (15 / 4) * xp.cos(2 * phi) + 5 / 4
 
 
 def M_vv_51_4_0():
@@ -7563,8 +7548,8 @@ def M_vv_51_4_0():
     return func
 
 
-def N_vv_51_4_0(theta, phi):
-    return (45 / 16) * np.cos(2 * phi) + (315 / 64) * np.cos(4 * phi) + 81 / 64
+def N_vv_51_4_0(theta, phi, xp=np):
+    return (45 / 16) * xp.cos(2 * phi) + (315 / 64) * xp.cos(4 * phi) + 81 / 64
 
 
 dictionary_terms = {

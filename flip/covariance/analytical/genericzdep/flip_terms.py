@@ -1,20 +1,5 @@
-import numpy
-import scipy
-
-
-def set_backend(module):
-    global np, erf
-    if module == "numpy":
-        np = numpy
-        erf = scipy.special.erf
-    elif module == "mpmath":
-        import mpmath
-
-        np = mpmath.mp
-        erf = mpmath.erf
-
-
-set_backend("numpy")
+import numpy as np
+from scipy.special import erf
 
 
 def M_vv_0_0_0(kNL):
@@ -24,8 +9,8 @@ def M_vv_0_0_0(kNL):
     return func
 
 
-def N_vv_0_0_0(theta, phi):
-    return 3 * np.cos(theta)
+def N_vv_0_0_0(theta, phi, xp=np):
+    return 3 * xp.cos(theta)
 
 
 def M_vv_0_2_0(kNL):
@@ -35,8 +20,8 @@ def M_vv_0_2_0(kNL):
     return func
 
 
-def N_vv_0_2_0(theta, phi):
-    return (9 / 2) * np.cos(2 * phi) + (3 / 2) * np.cos(theta)
+def N_vv_0_2_0(theta, phi, xp=np):
+    return (9 / 2) * xp.cos(2 * phi) + (3 / 2) * xp.cos(theta)
 
 
 def M_vv_1_0_0(kNL):
@@ -46,8 +31,8 @@ def M_vv_1_0_0(kNL):
     return func
 
 
-def N_vv_1_0_0(theta, phi):
-    return 3 * np.cos(theta)
+def N_vv_1_0_0(theta, phi, xp=np):
+    return 3 * xp.cos(theta)
 
 
 def M_vv_1_2_0(kNL):
@@ -57,8 +42,8 @@ def M_vv_1_2_0(kNL):
     return func
 
 
-def N_vv_1_2_0(theta, phi):
-    return (9 / 2) * np.cos(2 * phi) + (3 / 2) * np.cos(theta)
+def N_vv_1_2_0(theta, phi, xp=np):
+    return (9 / 2) * xp.cos(2 * phi) + (3 / 2) * xp.cos(theta)
 
 
 def M_vv_2_0_0(kNL):
@@ -68,8 +53,8 @@ def M_vv_2_0_0(kNL):
     return func
 
 
-def N_vv_2_0_0(theta, phi):
-    return 3 * np.cos(theta)
+def N_vv_2_0_0(theta, phi, xp=np):
+    return 3 * xp.cos(theta)
 
 
 def M_vv_2_2_0(kNL):
@@ -79,8 +64,8 @@ def M_vv_2_2_0(kNL):
     return func
 
 
-def N_vv_2_2_0(theta, phi):
-    return (9 / 2) * np.cos(2 * phi) + (3 / 2) * np.cos(theta)
+def N_vv_2_2_0(theta, phi, xp=np):
+    return (9 / 2) * xp.cos(2 * phi) + (3 / 2) * xp.cos(theta)
 
 
 dictionary_terms = {"vv": ["0", "1", "2"]}

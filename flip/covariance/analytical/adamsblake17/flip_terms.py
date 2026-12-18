@@ -1,20 +1,5 @@
-import numpy
-import scipy
-
-
-def set_backend(module):
-    global np, erf
-    if module == "numpy":
-        np = numpy
-        erf = scipy.special.erf
-    elif module == "mpmath":
-        import mpmath
-
-        np = mpmath.mp
-        erf = mpmath.erf
-
-
-set_backend("numpy")
+import numpy as np
+from scipy.special import erf
 
 
 def M_gg_0_0_0():
@@ -24,7 +9,7 @@ def M_gg_0_0_0():
     return func
 
 
-def N_gg_0_0_0(theta, phi):
+def N_gg_0_0_0(theta, phi, xp=np):
     return 1
 
 
@@ -35,8 +20,8 @@ def M_gv_0_1_0():
     return func
 
 
-def N_gv_0_1_0(theta, phi):
-    return -3 * np.cos(phi + (1 / 2) * theta)
+def N_gv_0_1_0(theta, phi, xp=np):
+    return -3 * xp.cos(phi + (1 / 2) * theta)
 
 
 def M_vv_0_0_0():
@@ -46,8 +31,8 @@ def M_vv_0_0_0():
     return func
 
 
-def N_vv_0_0_0(theta, phi):
-    return 3 * np.cos(theta)
+def N_vv_0_0_0(theta, phi, xp=np):
+    return 3 * xp.cos(theta)
 
 
 def M_vv_0_2_0():
@@ -57,8 +42,8 @@ def M_vv_0_2_0():
     return func
 
 
-def N_vv_0_2_0(theta, phi):
-    return (9 / 2) * np.cos(2 * phi) + (3 / 2) * np.cos(theta)
+def N_vv_0_2_0(theta, phi, xp=np):
+    return (9 / 2) * xp.cos(2 * phi) + (3 / 2) * xp.cos(theta)
 
 
 dictionary_terms = {"gg": ["0"], "gv": ["0"], "vv": ["0"]}

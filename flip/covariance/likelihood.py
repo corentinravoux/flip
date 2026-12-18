@@ -9,7 +9,8 @@ if __use_jax__:
     try:
         import jax.numpy as jnp
         import jax.scipy as jsc
-        from jax import grad, jit
+        from jax import grad, jit, lax
+        from jax.core import Tracer
 
         jax_installed = True
 
@@ -195,21 +196,39 @@ def log_likelihood_projected(
     )
 
 
-def _interpolate_on_grid(values, interpolation_value_range, interpolation_value):
-    """Linear interpolation of `values` (stacked along axis 0) on a sorted grid."""
+def _interpolate_on_grid(
+    functions, interpolation_value_range, interpolation_value, *args
+):
+    """Linear interpolation on a sorted grid of `function(*args)`, one per grid point.
+
+    Only the two functions bracketing `interpolation_value` are evaluated. A function
+    may return an array or a tuple of arrays, interpolated element by element.
+    """
     upper_index = jnp.searchsorted(interpolation_value_range, interpolation_value)
-    upper_index = jnp.min(jnp.array([upper_index, len(interpolation_value_range) - 1]))
+    # at least 1: on the first grid point, use the first interval
+    upper_index = jnp.clip(upper_index, 1, len(interpolation_value_range) - 1)
     fraction_interpolation = (
         interpolation_value_range[upper_index] - interpolation_value
     ) / (
         interpolation_value_range[upper_index]
         - interpolation_value_range[upper_index - 1]
     )
-    values_upper = values[upper_index]
-    values_lower = values[upper_index - 1]
-    return (1 - fraction_interpolation) * values_upper + (
-        fraction_interpolation * values_lower
-    )
+    if jax_installed and isinstance(upper_index, Tracer):
+        # traced index (under jit): switch runs only the selected branch
+        values_upper = lax.switch(upper_index, functions, *args)
+        values_lower = lax.switch(upper_index - 1, functions, *args)
+    else:
+        values_upper = functions[upper_index](*args)
+        values_lower = functions[upper_index - 1](*args)
+
+    def combine(value_upper, value_lower):
+        return (1 - fraction_interpolation) * value_upper + (
+            fraction_interpolation * value_lower
+        )
+
+    if isinstance(values_upper, tuple):
+        return tuple(map(combine, values_upper, values_lower))
+    return combine(values_upper, values_lower)
 
 
 def _grid_log_prior(interpolation_value_range, interpolation_value):
@@ -575,14 +594,11 @@ class MultivariateGaussianLikelihoodInterpolate1D(BaseLikelihood):
             """
             interpolation_value = parameter_values_dict[interpolation_value_name]
             covariance_sum = _interpolate_on_grid(
-                jnp.array(
-                    [
-                        compute_covariance_sum(parameter_values_dict, vector_variance)
-                        for compute_covariance_sum in compute_covariance_sum_list
-                    ]
-                ),
+                compute_covariance_sum_list,
                 interpolation_value_range,
                 interpolation_value,
+                parameter_values_dict,
+                vector_variance,
             )
             return likelihood_function(vector, covariance_sum) + _grid_log_prior(
                 interpolation_value_range, interpolation_value
@@ -662,6 +678,10 @@ class MultivariateGaussianLikelihoodProjectedInterpolate1D(
             tuple[Callable, Callable|None]: `(likelihood_call, likelihood_grad)`.
         """
         projected_covariances = self.covariance
+        compute_projected_covariance_list = [
+            projected_covariance.compute_projected_covariance
+            for projected_covariance in projected_covariances
+        ]
         interpolation_value_name = self.interpolation_value_name
         interpolation_value_range = self.interpolation_value_range
         if self._use_jit():
@@ -669,19 +689,12 @@ class MultivariateGaussianLikelihoodProjectedInterpolate1D(
 
         def log_likelihood(vector, parameter_values_dict, vector_variance):
             interpolation_value = parameter_values_dict[interpolation_value_name]
-            w_list, noise_list = zip(
-                *[
-                    projected_covariance.compute_projected_covariance(
-                        parameter_values_dict, vector_variance
-                    )
-                    for projected_covariance in projected_covariances
-                ]
-            )
-            w = _interpolate_on_grid(
-                jnp.array(w_list), interpolation_value_range, interpolation_value
-            )
-            noise = _interpolate_on_grid(
-                jnp.array(noise_list), interpolation_value_range, interpolation_value
+            w, noise = _interpolate_on_grid(
+                compute_projected_covariance_list,
+                interpolation_value_range,
+                interpolation_value,
+                parameter_values_dict,
+                vector_variance,
             )
             # all grid points share the basis and the frame of the first one
             reference = projected_covariances[0]

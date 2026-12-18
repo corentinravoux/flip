@@ -1227,7 +1227,8 @@ def grid_data_density_kernel_sum(
 
     Each kernel carries a total weight of 1 (times `data_weights`), spread
     over its samples. The density contrast is data / randoms - 1 and its error
-    is Poisson on the expected number of objects per cell.
+    is Poisson on the expected number of objects per cell, painted with the
+    same window `kind`.
 
     Args:
         data_position_sky_kernel (list or array-like): Kernels of shape
@@ -1396,10 +1397,12 @@ def grid_data_density_kernel_sum(
         jnp.where(mask_randoms_nonzero, mesh_data.value / safe_randoms - 1, jnp.nan)
     )
     count_randoms = jnp.ravel(count_randoms_value)
-    mask = count_randoms > min_count_random
-    safe_count_randoms = jnp.where(mask, count_randoms, 1)
+    # Poisson error on the expected count painted with the grid's window `kind`
+    # (randoms_value is already scaled); equal to the NGP count for `ngp`
+    expected = jnp.ravel(randoms_value)
+    mask = (count_randoms > min_count_random) & (expected > 0)
     density_contrast_err = jnp.where(
-        mask, jnp.sqrt(1 / (safe_count_randoms * scaling)), jnp.nan
+        mask, jnp.sqrt(1 / jnp.where(mask, expected, 1.0)), jnp.nan
     )
 
     grid["density"] = density_contrast

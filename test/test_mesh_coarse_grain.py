@@ -55,3 +55,26 @@ def test_coarse_grain_counts_end_to_end():
             np.testing.assert_allclose(out.data["count_random"], s_l / 0.5, rtol=1e-5, atol=1e-5)
         if resampler == "ngp":  # 8 fine nodes per coarse cell
             np.testing.assert_allclose(expected_error, 1 / np.sqrt(s_l), rtol=1e-12)
+
+
+def test_coarse_grain_ngp_edge_nodes_split():
+    # fine nodes every 5 on [-20, 20], coarse NGP cells of 20 centred on -20, 0, 20:
+    # the fine nodes at +-10 lie on the edges of the central cell
+    fine_axis = np.arange(-20.0, 21, 5.0)
+    coarse_axis = np.array([-20.0, 0.0, 20.0])
+    fx, fy, fz = (c.ravel() for c in np.meshgrid(*[fine_axis] * 3, indexing="ij"))
+    ones = np.ones(fx.size)
+    fine_data = {"x": fx, "y": fy, "z": fz, "density": fx, "density_error": ones,
+                 "value_data": ones, "count_random_scaled": ones}
+    cx, cy, cz = (c.ravel() for c in np.meshgrid(*[coarse_axis] * 3, indexing="ij"))
+    coarse = DensMesh({"x": cx, "y": cy, "z": cz, "density": 0 * cx, "density_error": 0 * cx + 1})
+    centre = 13  # coarse node (0, 0, 0)
+    cube = DensMesh(fine_data)
+    cube.check_full_cube()  # full-cube path, where edge nodes are split
+    # density = x: the central cell mean is 0 (edge nodes count half on each side)
+    mean = cube.coarse_grain_density(coarse, "ngp").data["density"]
+    np.testing.assert_allclose(mean[centre], 0.0, atol=1e-12)
+    # counts: weights 1/2, 1, 1, 1, 1/2 per axis
+    out = cube.coarse_grain_density(coarse, "ngp", counts=True).data
+    np.testing.assert_allclose(out["count_random_scaled"][centre], 4.0**3)
+    np.testing.assert_allclose(out["density_error"][centre], np.sqrt(3.5**3) / 4.0**3)

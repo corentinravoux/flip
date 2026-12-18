@@ -763,19 +763,27 @@ def paint_moments(
 def _coarse_matrix(fine_axis, x0, h, n, resampler, xp):
     n_fine = fine_axis.shape[0]
     # One-axis weights of each fine node on the coarse nodes, as in paint
-    # (non-periodic). The 1e-6 shift (in coarse cells) sends fine nodes lying
-    # exactly on a coarse-cell edge to the upper cell, whatever the rounding.
-    index, weight = _stencil(
-        fine_axis[:, None],
-        None,
-        (n,),
-        resampler,
-        xp.asarray([1.0 / h]),
-        xp.asarray([1e-6 - x0 / h]),
-        (0,),
-        None,
-        xp,
-    )
+    # (non-periodic). A +1e-6 shift (in coarse cells) sends fine nodes lying
+    # exactly on a coarse-cell edge to the upper cell, -1e-6 to the lower one.
+    # For ngp both are averaged: an edge node counts half in each cell, so that
+    # every coarse value stays centred on its node.
+    shifts = (1e-6, -1e-6) if resampler == "nnb" else (1e-6,)
+    stencils = [
+        _stencil(
+            fine_axis[:, None],
+            None,
+            (n,),
+            resampler,
+            xp.asarray([1.0 / h]),
+            xp.asarray([shift - x0 / h]),
+            (0,),
+            None,
+            xp,
+        )
+        for shift in shifts
+    ]
+    index = xp.concatenate([i for i, _ in stencils], axis=1)
+    weight = xp.concatenate([w for _, w in stencils], axis=1) / len(shifts)
     fine = xp.broadcast_to(xp.arange(n_fine)[:, None], index.shape)
     if xp is np:
         matrix = np.zeros((n, n_fine), dtype=weight.dtype)
@@ -818,7 +826,8 @@ def coarse_grain(density, fine_axis, x0, h, n, resampler="ngp", backend=None):
     weight 1 onto the coarse grid (non-periodic) and taking the ratio, but the
     window is separable on a regular grid, so it is computed as three products
     with a one-axis ``(n, n_fine)`` weight matrix: exact for any window and any
-    cell ratio. ``ngp`` gives the plain mean over each coarse cell; ``cic``,
+    cell ratio. ``ngp`` gives the plain mean over each coarse cell, a fine node
+    lying exactly on a cell edge counting half in each of the two cells; ``cic``,
     ``tsc`` and ``pcs`` give smoother weights. NaN fine values are ignored and
     coarse nodes receiving no fine node are NaN.
 
@@ -908,8 +917,9 @@ if jax_installed:
 def coarse_grain_points(x, y, z, density, x0, h, n, resampler="ngp", backend=None):
     """Same as :func:`coarse_grain` for fine nodes at any positions ``(x, y, z)``.
 
-    ``ngp`` sums values and counts per coarse cell with bincount; other windows
-    paint them with :func:`paint`. Slower than :func:`coarse_grain`.
+    ``ngp`` sums values and counts per coarse cell with bincount (a node exactly
+    on a cell edge goes to the upper cell); other windows paint them with
+    :func:`paint`. Slower than :func:`coarse_grain`.
     """
     xp = get_array_module(backend)
     x, y, z, density = (xp.asarray(a) for a in (x, y, z, density))

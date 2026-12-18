@@ -374,22 +374,27 @@ class BaseLikelihood(abc.ABC):
         """Return `"_jit"` when JIT is used, else `""`."""
         return "_jit" if self._use_jit() else ""
 
-    def _wrap_log_likelihood(self, log_likelihood):
+    def _wrap_log_likelihood(
+        self, log_likelihood, data_function_name="give_data_and_variance"
+    ):
         """Turn a log-likelihood of the data into the likelihood call and its gradient.
 
         Adds what every likelihood shares: the data lookup, the prior, the sign
         convention, and the optional JAX gradient and JIT.
 
         Args:
-            log_likelihood (Callable): `(vector, parameter_values_dict, vector_variance)`
-                to log-likelihood.
+            log_likelihood (Callable): `(vector, parameter_values_dict, *variances)`
+                to log-likelihood, `variances` being what the data function
+                returns after the vector.
+            data_function_name (str): Data vector method giving the vector and
+                its variance(s).
 
         Returns:
             tuple[Callable, Callable|None]: `(likelihood_call, likelihood_grad)`.
         """
         use_jit = self._use_jit()
         give_data_and_variance = getattr(
-            self.data, f"give_data_and_variance{self._jit_suffix()}"
+            self.data, f"{data_function_name}{self._jit_suffix()}"
         )
         prior = jit(self.prior) if use_jit else self.prior
 
@@ -405,9 +410,9 @@ class BaseLikelihood(abc.ABC):
                 float: Likelihood value (sign depends on `negative_log_likelihood`).
             """
             parameter_values_dict = dict(zip(self.parameter_names, parameter_values))
-            vector, vector_variance = give_data_and_variance(parameter_values_dict)
+            vector, *vector_variances = give_data_and_variance(parameter_values_dict)
             likelihood_value = log_likelihood(
-                vector, parameter_values_dict, vector_variance
+                vector, parameter_values_dict, *vector_variances
             ) + prior(parameter_values_dict)
 
             if self.likelihood_properties["negative_log_likelihood"]:
@@ -506,6 +511,63 @@ class MultivariateGaussianLikelihood(BaseLikelihood):
             )
 
         return self._wrap_log_likelihood(log_likelihood)
+
+
+def log_likelihood_total_chi2(vector, covariance_sum, covariance_sum_determinant):
+    r"""Total chi2 of Ginolin et al. (2025b), as a log-likelihood.
+
+    $-\tfrac{1}{2}[N\log(2\pi) + \log|C_{\rm det}| + v^T C^{-1} v]$: the chi2
+    uses the full covariance `C`, the determinant `C_det` (see
+    `VelTrippRelation.give_data_and_variance_total_chi2`).
+
+    Args:
+        vector (array-like): Data vector `v`, shape `(N,)`.
+        covariance_sum (array-like): Covariance of the chi2, `(N, N)`.
+        covariance_sum_determinant (array-like): Covariance of the determinant.
+
+    Returns:
+        float: Log-likelihood value.
+    """
+    cholesky = jsc.linalg.cho_factor(covariance_sum)
+    chi2 = jnp.dot(vector, jsc.linalg.cho_solve(cholesky, vector))
+    cholesky_determinant = jsc.linalg.cho_factor(covariance_sum_determinant)
+    logdet = 2 * jnp.sum(jnp.log(jnp.diag(cholesky_determinant[0])))
+    return -0.5 * (vector.size * jnp.log(2 * jnp.pi) + logdet + chi2)
+
+
+class MultivariateGaussianLikelihoodTotalChi2(BaseLikelihood):
+    """Total chi2 (Ginolin et al. 2025b) for SN Ia standardisation.
+
+    Needs a data vector with `give_data_and_variance_total_chi2`
+    (`VelTrippRelation`). Unbiased for alpha and beta, but biased low for
+    parameters of the covariance (fs8, sigma_M): fit those with
+    `multivariate_gaussian`. `inversion_method` is not used (Cholesky).
+    """
+
+    def _init_likelihood(self):
+        """Build callable likelihood and optional gradient.
+
+        Returns:
+            tuple[Callable, Callable|None]: `(likelihood_call, likelihood_grad)`.
+        """
+        compute_covariance_sum = getattr(
+            self.covariance, f"compute_covariance_sum{self._jit_suffix()}"
+        )
+
+        def log_likelihood(
+            vector, parameter_values_dict, vector_variance, vector_variance_determinant
+        ):
+            return log_likelihood_total_chi2(
+                vector,
+                compute_covariance_sum(parameter_values_dict, vector_variance),
+                compute_covariance_sum(
+                    parameter_values_dict, vector_variance_determinant
+                ),
+            )
+
+        return self._wrap_log_likelihood(
+            log_likelihood, data_function_name="give_data_and_variance_total_chi2"
+        )
 
 
 class MultivariateGaussianLikelihoodInterpolate1D(BaseLikelihood):
